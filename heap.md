@@ -3,6 +3,9 @@
 ## 최소 heap
 
 ```cpp
+long long heap[100002];
+int heap_size = 0;
+
 void heap_delete() {
 	int current, left, right;
 
