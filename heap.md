@@ -1,51 +1,80 @@
 # heap
 
-## 최대 heap
+## 최소 heap
 
 ```cpp
-int heap[100001];
-int heap_size = 0;
-
 void heap_delete() {
-	int parent = 1, left, right;
+	int current, left, right;
 
-	heap[1] = 0;
+	heap[1] = heap[heap_size];
+	heap[heap_size] = 0;
+	heap_size -= 1;
 
-	while (parent <= heap_size) {
-		left = parent + 1;
-		right = parent + 2;
+	if (heap_size == 0) {
+		return;
+	}
 
-		if (heap[left] > heap[right]) {
-			swap(heap[parent], heap[left]);
-			parent = left;
-		}else if (heap[left] < heap[right]) {
-			swap(heap[parent], heap[right]);
-			parent = right;
+	current = 1;
+	while (true) {
+		left = current * 2;
+		right = current * 2 + 1;
+
+		if (left > heap_size) {
+			break;
 		}
+
+		// if it has only left node
+		if (right > heap_size) {
+			if (heap[left] < heap[current]) {
+				swap(heap[left], heap[current]);
+				current = left;
+				continue;
+			}
+		}
+		// if it has two node
 		else {
+			if (heap[left] <= heap[right]) {
+				if (heap[left] < heap[current]) {
+					swap(heap[left], heap[current]);
+					current = left;
+					continue;
+				}
+			}
+			else {
+				if (heap[right] < heap[current]) {
+					swap(heap[right], heap[current]);
+					current = right;
+					continue;
+				}
+			}
+		}
+
+		if (current == left / 2) {
 			break;
 		}
 	}
+
 	return;
 }
 
 void heap_push(int input) {
 	heap_size += 1;
 	heap[heap_size] = input;
-	
+
 	int current = heap_size, parent;
 
 	while (true) {
-		//cout << current << " hello\n";
 		if (current == 1) break;
 
 		parent = current / 2;
 
-		if (heap[current] > heap[parent]) {
+		if (heap[current] < heap[parent]) {
 			swap(heap[parent], heap[current]);
+		}
+		else {
+			break;
 		}
 		current = parent;
 	}
 }
-
 ```
