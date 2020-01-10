@@ -44,3 +44,37 @@ int combi(int n, int k) {
 	return sum;
 }
 ```
+
+## 정답에 나머지 연산이 들어가야 하는 경우
+
+```cpp
+int combi(int n, int k) {
+	if (memo[n][k] != 0) {
+		return memo[n][k];
+	}
+
+	if (k == 0 || n == k) { 
+		memo[n][k] = 1;
+		return 1; 
+	}
+
+	// case_choose + case_not_choose
+	int sum = combi(n - 1, k - 1) + combi(n - 1, k);
+	sum %= diff;
+	memo[n][k] = sum;
+
+	return sum;
+}
+```
+
+합동식에 의해 나머지 연산을 저렇게 할 수 있다.
+
+(a+b)%c = (a%c+b%c)%c 이기 때문이다
+
+ar = a%c, br = b%c 라고 하고,
+
+sumr = (a+b)%c 라고 하자
+
+(a+b)%c = sumr = (ar + br)%c 이다
+
+여기서 ar+br이 c를 초과할 수 있다.
