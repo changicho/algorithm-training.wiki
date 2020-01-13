@@ -2,9 +2,9 @@
 
 ## 시간 복잡도
 
-find : O(logN)
+find : O(N) 보다 약간 큼
 
-union : O(logN)
+union : O(1) 보다 약간 큼
 
 ```cpp
 vector<int> links;
@@ -37,7 +37,7 @@ void Union(int a, int b) {
 }
 ```
 
-function 이름을 union으로 할 경우 에러가 발생하는 것에 유의하자
+c에서 union을 예약어로 사용하고 있음에 주의한다.
 
 ## a와 b가 연결되었는지 검사
 
