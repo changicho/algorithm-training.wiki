@@ -13,6 +13,8 @@ void unionAdd(int a, int b) {
 	int aRoot = find(a);
 	int bRoot = find(b);
 
+	// to make link small
+	if (a < b) swap(aRoot, bRoot);
 	links[aRoot] = bRoot;
 }
 
@@ -28,6 +30,8 @@ int find(int index) {
 	}
 }
 ```
+
+function 이름을 union으로 할 경우 에러가 발생하는 것에 유의하자
 
 ## a와 b가 연결되었는지 검사
 
