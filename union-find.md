@@ -9,6 +9,13 @@ void initialize(){
 	}
 }
 
+void unionAdd(int a, int b) {
+	int aRoot = find(a);
+	int bRoot = find(b);
+
+	links[aRoot] = bRoot;
+}
+
 int find(int index) {
 	if (links[index] == index) {
 		return index;
