@@ -1,0 +1,27 @@
+# 유니온 파인드
+
+```cpp
+vector<int> links;
+
+void initialize(){
+	for (int i = 1; i <= N; i++) {
+		links[i] = i;
+	}
+}
+
+int find(int index) {
+	if (links[index] == index) return index;
+	else return links[index] = find(links[index]);
+}
+```
+
+## a와 b가 연결되었는지 검사
+
+```cpp
+if (find(a) == find(b)) {
+	cout << "YES\n";
+}
+else {
+	cout << "NO\n";
+}
+```
