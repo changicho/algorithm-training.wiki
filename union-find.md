@@ -9,25 +9,25 @@ void initialize(){
 	}
 }
 
-void unionAdd(int a, int b) {
-	int aRoot = find(a);
-	int bRoot = find(b);
-
-	// to make link small
-	if (a < b) swap(aRoot, bRoot);
-	links[aRoot] = bRoot;
-}
-
-int find(int index) {
+int Find(int index) {
 	if (links[index] == index) {
 		return index;
 	}
 	else {
-		int p = find(links[index]);
+		int p = Find(links[index]);
 		links[index] = p;
 
 		return links[index];
 	}
+}
+
+void Union(int a, int b) {
+	int aRoot = Find(a);
+	int bRoot = Find(b);
+
+	// to make link small
+	if (a < b) swap(aRoot, bRoot);
+	links[aRoot] = bRoot;
 }
 ```
 
