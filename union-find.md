@@ -2,9 +2,9 @@
 
 ## 시간 복잡도
 
-union : O(N) 보다 약간 큼
+union : O(1) ~ O(N) 보다 약간 큼
 
-find : O(1) 보다 약간 큼
+find : O(1) ~ O(N) 보다 약간 큼
 
 ```cpp
 vector<int> links;
