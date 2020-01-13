@@ -1,5 +1,11 @@
 # 유니온 파인드
 
+## 시간 복잡도
+
+find : O(logN)
+
+union : O(logN)
+
 ```cpp
 vector<int> links;
 
