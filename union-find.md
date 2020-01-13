@@ -10,8 +10,15 @@ void initialize(){
 }
 
 int find(int index) {
-	if (links[index] == index) return index;
-	else return links[index] = find(links[index]);
+	if (links[index] == index) {
+		return index;
+	}
+	else {
+		int p = find(links[index]);
+		links[index] = p;
+
+		return links[index];
+	}
 }
 ```
 
