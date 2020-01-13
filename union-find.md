@@ -1,5 +1,7 @@
 # 유니온 파인드
 
+[참고](https://ghkvud2.tistory.com/80)
+
 ## 시간 복잡도
 
 union : O(1) ~ O(N) 보다 약간 큼
