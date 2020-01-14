@@ -6,7 +6,7 @@
 
 [힙](https://github.com/changicho/algorithm_training/wiki/heap)
 
-[lower_bound,upper_bound](https://github.com/changicho/algorithm_training/wiki/lower_bound,-upper_bound)
+[lower_bound, upper_bound](https://github.com/changicho/algorithm_training/wiki/lower_bound,-upper_bound)
 
 ## 분할정복
 
@@ -35,3 +35,5 @@
 [벨만 포드](https://github.com/changicho/algorithm_training/wiki/bellman-ford)
 
 [플로이드 워셜](https://github.com/changicho/algorithm_training/wiki/floyd-warshall)
+
+[단절점, 단절선](https://github.com/changicho/algorithm_training/wiki/cut-point,-cut-line)
