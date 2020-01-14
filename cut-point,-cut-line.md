@@ -1,5 +1,7 @@
 # 단절점
 
+시간 복잡도 : O(N + M)
+
 ```cpp
 vector<vector<int> > graph;
 vector<int> discovered;
