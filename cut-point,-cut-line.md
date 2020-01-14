@@ -7,8 +7,10 @@ vector<vector<int> > graph;
 vector<int> discovered;
 vector<bool> isCut;
 
+int start_node = 1
+
 // here == 정점 A
-int findCut(int here, bool isRoot) {
+int findCutPoint(int here, bool isRoot) {
   discovered[here] = start_node;  // DFS 탐색 순서 지정
   start_node += 1;
 
@@ -28,7 +30,7 @@ int findCut(int here, bool isRoot) {
     }
 
     child++;
-    int prev = findCut(next, false);
+    int prev = findCutPoint(next, false);
 
     // 정점 A가 루트가 아니라면
     // A번 정점에서 자식 노드들이 정점 A를 거치지 않고 정점 A보다 빠른
@@ -53,8 +55,52 @@ int findCut(int here, bool isRoot) {
 
 ```cpp
 for (int i = 1; i <= V; i++) {
-  if (!discovered[i]) findCut(i, true);
+  if (!discovered[i]) findCutPoint(i, true);
 }
 ```
 
 # 단절선
+
+```cpp
+vector<vector<int>> graph;
+vector<int> discovered;
+// from, to
+vector<pair<int, int>> cutLines;
+
+int findCutLine(int here, int parent) {
+  discovered[here] = start_node;
+  start_node += 1;
+
+  int ret = discovered[here];
+
+  for (int next : graph[here]) {
+    if (next == parent) continue;
+
+    if (discovered[next]) {
+      ret = min(ret, discovered[next]);
+      continue;
+    }
+
+    int prev = findCutLine(next, here);
+
+    if (prev > discovered[here]) {
+      int from = min(here, next);
+      int to = max(here, next);
+
+      cutLines.push_back({from, to});
+    }
+
+    ret = min(ret, prev);
+  }
+
+  return ret;
+}
+```
+
+사용법
+
+```cpp
+for (int i = 1; i <= V; i++) {
+  if (!discovered[i]) findCutLine(i, 0);
+}
+```
