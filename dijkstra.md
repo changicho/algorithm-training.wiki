@@ -27,7 +27,7 @@ void dijkstra(int start) {
 			int before_val = costs[current.end];
 
 			// 현재 노드로 부터 연결된 엣지의 목적지까지 가는 거리와 기존의 거리를 비교하여, 
-			// 기존의 것이 더 크면 값을 갱신한다.  
+			// 새로운 cost가 작으면 값을 갱신하고 pq에 넣는다  
 			if (new_val < before_val) {
 				int destination = current.end;
 
