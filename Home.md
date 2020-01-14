@@ -26,6 +26,8 @@
 
 [서로소 집합,union find](https://github.com/changicho/algorithm_training/wiki/union-find)
 
+[최소 신장 트리](https://github.com/changicho/algorithm_training/wiki/minimum-spanning-tree)
+
 [다이크스트라](https://github.com/changicho/algorithm_training/wiki/dijkstra)
 
 [벨만 포드](https://github.com/changicho/algorithm_training/wiki/bellman-ford)
