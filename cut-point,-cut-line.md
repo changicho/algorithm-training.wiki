@@ -1,4 +1,4 @@
-# 단절선
+# 단절점
 
 ```cpp
 vector<vector<int> > graph;
@@ -54,3 +54,5 @@ for (int i = 1; i <= V; i++) {
   if (!discovered[i]) findCut(i, true);
 }
 ```
+
+# 단절선
