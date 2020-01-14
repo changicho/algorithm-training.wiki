@@ -1,5 +1,15 @@
 알고리즘 정리 링크 모음집
 
+## 자료구조
+
+[이진트리](https://github.com/changicho/algorithm_training/wiki/binary-tree---indexed-tree)
+[힙](https://github.com/changicho/algorithm_training/wiki/heap)
+[lower_bound,upper_bound](https://github.com/changicho/algorithm_training/wiki/lower_bound,-upper_bound)
+
+## 분할정복
+
+[머지정렬](https://github.com/changicho/algorithm_training/wiki/merge-sort)
+
 ## 정수론
 
 [gcd](https://github.com/changicho/algorithm_training/wiki/gcd)
