@@ -28,6 +28,8 @@
 
 [최소 신장 트리](https://github.com/changicho/algorithm_training/wiki/minimum-spanning-tree)
 
+[위상 정렬](https://github.com/changicho/algorithm_training/wiki/topological-sort)
+
 [다이크스트라](https://github.com/changicho/algorithm_training/wiki/dijkstra)
 
 [벨만 포드](https://github.com/changicho/algorithm_training/wiki/bellman-ford)
