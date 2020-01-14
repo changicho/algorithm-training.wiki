@@ -8,20 +8,26 @@ struct edge {
 vector<edge> graph;
 vector<int> costs;
 
-// initialize
-for (int i = 1; i <= N; i++) {
-  costs[i] = INF;
-}
-costs[start] = 0;
+void bellman_ford(int start_index) {
+  // initialize
+  for (int i = 1; i <= N; i++) {
+    costs[i] = INF;
+  }
+  costs[start_index] = 0;
 
-bool isCycle = false;
-for (int i = 1; i <= N; i++) {
-  for (int j = 1; j <= N; j++) {
-    for (edge next : graph[j]) {
-      if (costs[j] != INF && costs[next.end] > next.cost + costs[j]) {
-        costs[next.end] = next.cost + costs[j];
+  isCycle = false;
+  for (int i = 1; i <= N; i++) {
+    for (int j = 1; j <= N; j++) {
+      // current : 현재 간선
+      for (edge current : graph[j]) {
+        int new_val = costs[j] + current.cost;
+        int before_val = costs[current.end];
 
-        if (i == N) isCycle = true;
+        if (costs[j] != INF && before_val > new_val) {
+          costs[current.end] = new_val;
+
+          if (i == N) isCycle = true;
+        }
       }
     }
   }
