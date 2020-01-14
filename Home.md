@@ -3,7 +3,9 @@
 ## 자료구조
 
 [이진트리](https://github.com/changicho/algorithm_training/wiki/binary-tree---indexed-tree)
+
 [힙](https://github.com/changicho/algorithm_training/wiki/heap)
+
 [lower_bound,upper_bound](https://github.com/changicho/algorithm_training/wiki/lower_bound,-upper_bound)
 
 ## 분할정복
@@ -13,6 +15,7 @@
 ## 정수론
 
 [gcd](https://github.com/changicho/algorithm_training/wiki/gcd)
+
 [확장유클리드](https://github.com/changicho/algorithm_training/wiki/extended-euclidean)
 
 ## 조합론
@@ -20,6 +23,8 @@
 [이항계수](https://github.com/changicho/algorithm_training/wiki/combination)
 
 ## 그래프
+
+[서로소 집합,union find](https://github.com/changicho/algorithm_training/wiki/union-find)
 
 [다이크스트라](https://github.com/changicho/algorithm_training/wiki/dijkstra)
 
