@@ -9,6 +9,12 @@ vector<vector<edge> > graph;
 vector<int> costs;
 
 void dijkstra(int start) {
+	// initialize 
+	for (int i = 1; i <= V; i++) {
+		costs[i] = INF;
+	}
+	costs[start] = 0;
+
 	// cost, start vertex
 	// 기존 priority_queue는 내림차순으로 정렬한다.
 	// 인접한 노드들을 방문할 때 비용이 최소인 노드부터 방문하므로 우선순위 큐에 비용을 음수 처리
@@ -38,14 +44,4 @@ void dijkstra(int start) {
 	}
 	return;
 }
-```
-
-초기화
-
-```cpp
-// initialize 
-for (int i = 1; i <= V; i++) {
-	costs[i] = INF;
-}
-costs[start] = 0;
 ```
