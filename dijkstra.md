@@ -17,14 +17,13 @@ void dijkstra(int start) {
 
 	// cost, start vertex
 	// 기존 priority_queue는 내림차순으로 정렬한다.
-	// 인접한 노드들을 방문할 때 비용이 최소인 노드부터 방문하므로 우선순위 큐에 비용을 음수 처리
-	priority_queue< pair<int, int> > pq;
+	priority_queue<pair<int,int> ,vector<pair<int,int> >,greater<pair<int,int> > pq;
 	pq.push({ 0, start });
 
 	// 노드의 거리 갱신은 V-1 번 만큼 하면 된다. 
 	while (!pq.empty()) {
 		int now_node = pq.top().second;
-		int cost = -pq.top().first;
+		int cost = pq.top().first;
 		pq.pop();
 
 		// 현재 노드에서 부터 주변에 있는 얘들의 값을 갱신한다. 
@@ -38,7 +37,7 @@ void dijkstra(int start) {
 				int destination = current.end;
 
 				costs[destination] = new_val;
-				pq.push({ -new_val, destination });
+				pq.push({ new_val, destination });
 			}
 		}
 	}
