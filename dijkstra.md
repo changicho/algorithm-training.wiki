@@ -45,3 +45,13 @@ void dijkstra(int start) {
 	return;
 }
 ```
+
+pq를 내림차순으로 정렬하는법
+
+```cpp
+priority_queue<pair<int,int> ,vector<pair<int,int> >,greater<pair<int,int> > pq;
+
+// 아래 header를 추가해서 compare함수를 만들 수 있다.
+#include <functional>	// to use greater<>
+greater<> // compare
+```
