@@ -22,18 +22,17 @@ int Find(int index) {
 		return index;
 	}
 	else {
-		int p = Find(links[index]);
-		links[index] = p;
-
-		return links[index];
+		return links[index] = Find(links[index]);
 	}
 }
 
 void Union(int a, int b) {
 	int aRoot = Find(a);
 	int bRoot = Find(b);
+	
+	if(aRoot == bRoot) return;
 
-	// to make link small
+	// to make link small index
 	if (a < b) swap(aRoot, bRoot);
 	links[aRoot] = bRoot;
 }
