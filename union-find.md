@@ -30,6 +30,7 @@ void Union(int a, int b) {
 	int aRoot = Find(a);
 	int bRoot = Find(b);
 	
+	// it means there are cycle
 	if(aRoot == bRoot) return;
 
 	// to make link small index
