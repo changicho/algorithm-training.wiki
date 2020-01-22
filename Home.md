@@ -37,3 +37,7 @@
 [플로이드 워셜](https://github.com/changicho/algorithm_training/wiki/floyd-warshall)
 
 [단절점, 단절선](https://github.com/changicho/algorithm_training/wiki/cut-point,-cut-line)
+
+## 동적계획법
+
+[LIS](https://github.com/changicho/algorithm_training/wiki/LIS)
