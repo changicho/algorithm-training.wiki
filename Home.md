@@ -12,6 +12,8 @@
 
 [머지정렬](https://github.com/changicho/algorithm_training/wiki/merge-sort)
 
+[퀵정렬](https://github.com/changicho/algorithm_training/wiki/quick-sort)
+
 ## 정수론
 
 [gcd](https://github.com/changicho/algorithm_training/wiki/gcd)
