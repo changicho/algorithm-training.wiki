@@ -19,7 +19,7 @@ tree.resize(treeSize + 1);
 ## 사용 함수
 
 ```cpp
-void update(int node, int left, int right, int targetIndex, long diff) {
+void update(int node, int left, int right, int targetIndex, long long diff) {
 	if (targetIndex < left || right < targetIndex) {
 		return;
 	}
