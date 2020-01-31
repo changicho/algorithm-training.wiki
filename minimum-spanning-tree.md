@@ -33,6 +33,5 @@ for (link l : links) {
 	if (UnionFind(l.from) == UnionFind(l.to)) continue;
 
 	Union(l.from, l.to);
-	sum += l.weight;
 }
 ```
