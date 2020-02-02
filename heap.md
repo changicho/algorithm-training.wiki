@@ -1,6 +1,10 @@
 ## heap
 
-### 힙 (최소 힙)
+![heap](https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Max-Heap.svg/220px-Max-Heap.svg.png)
+
+값들의 대소 관계는 부모와 자식 노드 간에만 존재한다.
+
+시간 복잡도는 log(n) 이다.
 
 heap 자료구조
 
@@ -8,6 +12,8 @@ heap 자료구조
 long long heap[100002];
 int heap_size = 0;
 ```
+
+### 최소 heap
 
 #### heap 삭제 연산
 
