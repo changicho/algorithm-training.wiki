@@ -1,165 +1,101 @@
-# heap
+## heap
 
-## 최소 heap
+### 힙 (최소 힙)
 
-```cpp
-long long heap[100002];
-int heap_size = 0;
-
-void heap_delete() {
-	int current, left, right;
-
-	heap[1] = heap[heap_size];
-	heap[heap_size] = 0;
-	heap_size -= 1;
-
-	if (heap_size == 0) {
-		return;
-	}
-
-	current = 1;
-	while (true) {
-		left = current * 2;
-		right = current * 2 + 1;
-
-		if (left > heap_size) {
-			break;
-		}
-
-		// if it has only left node
-		if (right > heap_size) {
-			if (heap[left] < heap[current]) {
-				swap(heap[left], heap[current]);
-				current = left;
-				continue;
-			}
-		}
-		// if it has two node
-		else {
-			if (heap[left] <= heap[right]) {
-				if (heap[left] < heap[current]) {
-					swap(heap[left], heap[current]);
-					current = left;
-					continue;
-				}
-			}
-			else {
-				if (heap[right] < heap[current]) {
-					swap(heap[right], heap[current]);
-					current = right;
-					continue;
-				}
-			}
-		}
-
-		if (current == left / 2) {
-			break;
-		}
-	}
-
-	return;
-}
-
-void heap_push(int input) {
-	heap_size += 1;
-	heap[heap_size] = input;
-
-	int current = heap_size, parent;
-
-	while (true) {
-		if (current == 1) break;
-
-		parent = current / 2;
-
-		if (heap[current] < heap[parent]) {
-			swap(heap[parent], heap[current]);
-		}
-		else {
-			break;
-		}
-		current = parent;
-	}
-}
-```
-
-## 최대 heap
+heap 자료구조
 
 ```cpp
 long long heap[100002];
 int heap_size = 0;
+```
 
+#### heap 삭제 연산
+
+루트 노드의 값을 삭제하고, 힙의 맨 마지막 노드의 값을 루트에 넣은 뒤 갱신한다.
+
+```cpp
 void heap_delete() {
-	int current, left, right;
+  int current, left, right;
 
-	heap[1] = heap[heap_size];
-	heap[heap_size] = 0;
-	heap_size -= 1;
+  heap[1] = heap[heap_size];
+  heap[heap_size] = 0;
+  heap_size -= 1;
 
-	if (heap_size == 0) {
-		return;
-	}
+  if (heap_size == 0) {
+    return;
+  }
 
-	current = 1;
-	while (true) {
-		left = current * 2;
-		right = current * 2 + 1;
+  current = 1;
+  while (true) {
+    left = current * 2;
+    right = current * 2 + 1;
 
-		if (left > heap_size) {
-			break;
-		}
+    if (left > heap_size) {
+      break;
+    }
 
-		// if it has only left node
-		if (right > heap_size) {
-			if (heap[left] > heap[current]) {
-				swap(heap[left], heap[current]);
-				current = left;
-				continue;
-			}
-		}
-		// if it has two node
-		else {
-			if (heap[left] >= heap[right]) {
-				if (heap[left] > heap[current]) {
-					swap(heap[left], heap[current]);
-					current = left;
-					continue;
-				}
-			}
-			else {
-				if (heap[right] > heap[current]) {
-					swap(heap[right], heap[current]);
-					current = right;
-					continue;
-				}
-			}
-		}
+    // if it has only left node
+    if (right > heap_size) {
+      if (heap[left] < heap[current]) {   // 변경점
+        swap(heap[left], heap[current]);
+        current = left;
+        continue;
+      }
+    }
+    // if it has two node
+    else {
+      if (heap[left] <= heap[right]) {   // 변경점
+        if (heap[left] < heap[current]) {   // 변경점
+          swap(heap[left], heap[current]);
+          current = left;
+          continue;
+        }
+      }
+      else {
+        if (heap[right] < heap[current]) {   // 변경점
+          swap(heap[right], heap[current]);
+          current = right;
+          continue;
+        }
+      }
+    }
 
-		if (current == left / 2) {
-			break;
-		}
-	}
+    if (current == left / 2) {
+      break;
+    }
+  }
 
-	return;
-}
-
-void heap_push(int input) {
-	heap_size += 1;
-	heap[heap_size] = input;
-
-	int current = heap_size, parent;
-
-	while (true) {
-		if (current == 1) break;
-
-		parent = current / 2;
-
-		if (heap[current] > heap[parent]) {
-			swap(heap[parent], heap[current]);
-		}
-		else {
-			break;
-		}
-		current = parent;
-	}
+  return;
 }
 ```
+
+#### heap push 연산 (최소 힙)
+
+힙의 맨 마지막에 새로운 값을 넣고, 부모노드와 비교하며 갱신한다.
+
+```cpp
+void heap_push(int input) {
+  heap_size += 1;
+  heap[heap_size] = input;
+
+  int current = heap_size, parent;
+
+  while (true) {
+    if (current == 1) break;
+
+    parent = current / 2;
+
+    if (heap[current] < heap[parent]) {   // 변경점
+      swap(heap[parent], heap[current]);
+    }
+    else {
+      break;
+    }
+    current = parent;
+  }
+}
+```
+
+### 최대 힙
+
+위 식에서 주석처리한 부분의 등호를 변경하면 최대 힙이 된다.
