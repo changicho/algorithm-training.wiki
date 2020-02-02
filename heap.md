@@ -105,3 +105,28 @@ void heap_push(int input) {
 ### 최대 힙
 
 위 식에서 주석처리한 부분의 등호를 변경하면 최대 힙이 된다.
+
+### 우선순위 큐
+
+우선순위 큐의 경우 heap으로 이루어져 있다.
+
+```cpp
+priority_queue<int> pq; // 우선순위 큐 선언
+
+cin >> input;
+
+switch(input){
+  case 0:{
+    if (pq.empty()) {   // queue가 비어있을 경우 0 출력
+      cout << "0\n";
+    } else {
+      // 가장 위에 들어가있는 값을 출력
+      cout << pq.top() << "\n";
+      pq.pop();
+    }
+  }
+  case 1:{
+    pq.push(x); // 입력한 숫자 queue에 삽입
+  }
+}
+```
