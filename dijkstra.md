@@ -31,7 +31,7 @@ void dijkstra(int start) {
 
 	// cost, start vertex
 	// 기존 priority_queue는 내림차순으로 정렬한다.
-	priority_queue<pair<int, int>, vector<pair<int, int>, greater<int>>> pq;
+	priority_queue<pair<int, int>, vector<pair<int, int>>, greater<int>> pq;
 	pq.push({ 0, start });
 
 	// 노드의 거리 갱신은 V-1 번 만큼 하면 된다. 
