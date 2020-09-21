@@ -14,6 +14,8 @@
 
 [퀵정렬](https://github.com/changicho/algorithm_training/wiki/quick-sort)
 
+[세그먼트 트리](https://github.com/changicho/algorithm_training/wiki/segment-tree)
+
 ## 정수론
 
 [gcd](https://github.com/changicho/algorithm_training/wiki/gcd)
