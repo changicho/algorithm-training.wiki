@@ -4,34 +4,72 @@
 
 트리의 크기를 만들 때에는 원본 배열의 크기에 4배로 만들어주면됨
 
+## 구현
+
 ```cpp
-vector<int> arr(MAX + 1);
-vector<int> tree(MAX * 4 + 1);
+struct SegmentTree {
+  int size;
+  vector<int> arr;
+  vector<int> tree;
 
-int compare(int a, int b) {
-  // 이부분을 잘 정의하면 됨
-}
+  SegmentTree(vector<int> array) {
+    size = array.size();
 
-int init(int start, int end, int node) {
-  if (start == end) return tree[node] = start;
-  int mid = (start + end) / 2;
+    arr.resize(size + 1);
+    arr = array;
+    tree.resize(size * 4 + 1);
 
-  return tree[node] = compare(init(start, mid, node * 2), init(mid + 1, end, node * 2 + 1));
-}
+    init(0, size - 1, 1);
+  }
 
-int update(int start, int end, int node, int index) {
-  if (index < start || index > end || start == end) return tree[node];
-  int mid = (start + end) / 2;
+  int compare(int x, int y) {
+    // 구현하면됨
+  }
 
-  return tree[node] = compare(update(start, mid, node * 2, index), update(mid + 1, end, node * 2 + 1, index));
-}
+  int init(int start, int end, int node) {
+    if (start == end) return tree[node] = start;
+    int mid = (start + end) / 2;
 
-int query(int left, int right, int index, int start, int end) {
-  if (right < start || end < left) return 0;
-  if (left <= start && end <= right) return tree[index];
+    return tree[node] = compare(init(start, mid, node * 2), init(mid + 1, end, node * 2 + 1));
+  }
 
-  int mid = (start + end) / 2;
+  int update(int start, int end, int node, int index) {
+    if (index < start || index > end || start == end) return tree[node];
+    int mid = (start + end) / 2;
 
-  return compare(query(left, right, index * 2, start, mid), query(left, right, index * 2 + 1, mid + 1, end));
-}
+    return tree[node] = compare(update(start, mid, node * 2, index), update(mid + 1, end, node * 2 + 1, index));
+  }
+
+  void changeValue(int index, int value) {
+    arr[index] = value;
+    update(0, size - 1, 1, index);
+  }
+
+  int query(int left, int right, int index, int start, int end) {
+    if (right < start || end < left) return 0;
+    if (left <= start && end <= right) return tree[index];
+
+    int mid = (start + end) / 2;
+
+    return compare(query(left, right, index * 2, start, mid), query(left, right, index * 2 + 1, mid + 1, end));
+  }
+};
+```
+
+## 사용
+
+초기화
+
+```cpp
+SegmentTree segment(array); //
+```
+
+검색
+
+```cpp
+// 모든 구간에서 검색
+segment.query(0, N - 1, 1, 0, N - 1)
+
+// 특정 구간에서 검색 (start ~ end)
+segment.query(start, end, 1, 0, N - 1)
 ```
