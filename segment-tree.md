@@ -27,7 +27,7 @@ struct SegmentTree {
   }
 
   int init(int start, int end, int node) {
-    if (start == end) return tree[node] = start;
+    if (start == end) return tree[node] = start; // 이부분 구현해야함
     int mid = (start + end) / 2;
 
     return tree[node] = compare(init(start, mid, node * 2), init(mid + 1, end, node * 2 + 1));
