@@ -45,13 +45,13 @@ struct SegmentTree {
     update(0, size - 1, 1, index);
   }
 
-  int query(int left, int right, int index, int start, int end) {
+  int query(int left, int right, int node, int start, int end) {
     if (right < start || end < left) return 0;
-    if (left <= start && end <= right) return tree[index];
+    if (left <= start && end <= right) return tree[node];
 
     int mid = (start + end) / 2;
 
-    return compare(query(left, right, index * 2, start, mid), query(left, right, index * 2 + 1, mid + 1, end));
+    return compare(query(left, right, node * 2, start, mid), query(left, right, node * 2 + 1, mid + 1, end));
   }
 };
 ```
