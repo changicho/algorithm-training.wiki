@@ -41,7 +41,7 @@ struct SegmentTree {
     return tree[node] = compare(update(start, mid, node * 2, index), update(mid + 1, end, node * 2 + 1, index));
   }
 
-  void changeValue(int index, int value) {
+  void update(int index, int value) {
     arr[index] = value;
     update(0, size - 1, 1, index);
   }
@@ -53,6 +53,10 @@ struct SegmentTree {
     int mid = (start + end) / 2;
 
     return compare(query(left, right, node * 2, start, mid), query(left, right, node * 2 + 1, mid + 1, end));
+  }
+
+  int query(int left, int right) {
+    return query(left, right, 1, 0, size - 1);
   }
 };
 ```
