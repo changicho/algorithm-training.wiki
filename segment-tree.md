@@ -34,7 +34,8 @@ struct SegmentTree {
 
   int update(int start, int end, int node, int index) {
     if (index < start || index > end) return tree[node];
-    if (start == end) return tree[node] = arr[index];
+    if (start == end) return tree[node] = arr[index]; // start == end 일 때 업데이트 업데이트해야함
+
     int mid = (start + end) / 2;
 
     return tree[node] = compare(update(start, mid, node * 2, index), update(mid + 1, end, node * 2 + 1, index));
