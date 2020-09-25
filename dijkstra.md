@@ -19,6 +19,10 @@ struct edge {
 	int end, cost;
 };
 
+struct compare {
+  bool operator()(edge a, edge b) { return a.cost > b.cost; }
+};
+
 vector<vector<edge> > graph;
 vector<int> costs;
 
