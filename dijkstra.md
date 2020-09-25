@@ -3,7 +3,7 @@
 초기화
 1. 거리배열 costs를 전부 INF로 초기화한다.
 2. 시작점의 거리를 0으로 지정한다 (A -> A 의 거리는 0이다)
-3. 우선순위 큐 pq를 선언한다. (cost에 따라 오름차순으로 정렬되어있어야함)
+3. 우선순위 큐 pq를 선언한다. (cost에 따라 내림차순으로 정렬되어있어야함)
 4. pq에 시작점을 저장한다.
 
 while문 (pq가 빌 때까지)
@@ -20,7 +20,7 @@ struct edge {
 };
 
 struct compare {
-  bool operator()(edge a, edge b) { return a.cost > b.cost; }
+  bool operator()(edge a, edge b) { return a.cost > b.cost; } // 내림차순 정렬
 };
 
 vector<vector<edge> > graph;
@@ -34,7 +34,7 @@ void dijkstra(int start) {
 	costs[start] = 0;
 
 	// cost, start vertex
-	// 기존 priority_queue는 내림차순으로 정렬한다.
+	// priority_queue는 내림차순으로 정렬한다.
 	priority_queue<pair<int, int>, vector<pair<int, int>>, greater<int>> pq;
 	pq.push({ 0, start });
 
