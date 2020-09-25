@@ -3,7 +3,7 @@
 초기화
 1. 거리배열 costs를 전부 INF로 초기화한다.
 2. 시작점의 거리를 0으로 지정한다 (A -> A 의 거리는 0이다)
-3. 우선순위 큐 pq를 선언한다. (cost에 따라 내림차순으로 정렬되어있어야함)
+3. 우선순위 큐 pq를 선언한다. (cost에 최소값이 제일 위에 올라와야함)
 4. pq에 시작점을 저장한다.
 
 while문 (pq가 빌 때까지)
@@ -15,55 +15,45 @@ while문 (pq가 빌 때까지)
 	2. pq에 {cost, 도착점}을 push한다.
 
 ```cpp
-struct edge {
-	int end, cost;
+struct Edge {
+  int to;
+  int cost;
 };
 
 struct compare {
-  bool operator()(edge a, edge b) { return a.cost > b.cost; } // 내림차순 정렬
+  bool operator()(Edge a, Edge b) { return a.cost > b.cost; } // 우선순위 큐 최상단이 최소값이 되도록
 };
 
-vector<vector<edge> > graph;
+vector<vector<Edge>> lines;
 vector<int> costs;
 
-void dijkstra(int start) {
-	// initialize 
-	for (int i = 1; i <=; i++) {
-		costs[i] = INF;
-	}
-	costs[start] = 0;
+void dijkstra(int start){
+  costs.resize(n + 1, INF);
+  priority_queue<Edge, vector<Edge>, compare> pq;
 
-	// cost, start vertex
-	// priority_queue는 내림차순으로 정렬한다.
-	priority_queue<pair<int, int>, vector<pair<int, int>>, greater<int>> pq;
-	pq.push({ 0, start });
+  costs[start] = 0;
+  pq.push({start, 0});
 
-	// 노드의 거리 갱신은 V-1 번 만큼 하면 된다. 
-	while (!pq.empty()) {
-		int now_node = pq.top().second;
-		int cost = pq.top().first;
-		pq.pop();
+  while (!pq.empty()) {
+    Edge cur = pq.top();
+    pq.pop();
 
-		// 현재 노드에서 부터 주변에 있는 얘들의 값을 갱신한다. 
-		for (edge current : graph[now_node]) {
-			int new_val = costs[now_node] + current.cost;
-			int before_val = costs[current.end];
+    for (Edge current : lines[cur.to]) {
+      int new_val = costs[cur.to] + current.cost;
+      int before_val = costs[current.to];
 
-			// 현재 노드로 부터 연결된 엣지의 목적지까지 가는 거리와 기존의 거리를 비교하여, 
-			// 새로운 cost가 작으면 값을 갱신하고 pq에 넣는다  
-			if (new_val < before_val) {
-				int destination = current.end;
+      if (new_val < before_val) {
+        int destination = current.to;
 
-				costs[destination] = new_val;
-				pq.push({ new_val, destination });
-			}
-		}
-	}
-	return;
+        costs[destination] = new_val;
+        pq.push({destination, new_val});
+      }
+    }
+  }
 }
 ```
 
-pq를 내림차순으로 정렬하는법
+pq를 최소 힙으로 구현하는 방법
 
 ```cpp
 priority_queue<pair<int,int> ,vector<pair<int,int> >,greater<pair<int,int> > pq;
