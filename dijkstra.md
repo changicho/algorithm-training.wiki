@@ -28,14 +28,13 @@ vector<int> costs;
 
 void dijkstra(int start) {
 	// initialize 
-	for (int i = 1; i <= V; i++) {
+	for (int i = 1; i <=; i++) {
 		costs[i] = INF;
 	}
 	costs[start] = 0;
 
 	// cost, start vertex
 	// 기존 priority_queue는 내림차순으로 정렬한다.
-    // 따라서 오름차순으로 정렬하기 위해 greater<int>를 사용함
 	priority_queue<pair<int, int>, vector<pair<int, int>>, greater<int>> pq;
 	pq.push({ 0, start });
 
