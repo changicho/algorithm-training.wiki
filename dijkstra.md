@@ -31,6 +31,7 @@ void dijkstra(int start) {
 
 	// cost, start vertex
 	// 기존 priority_queue는 내림차순으로 정렬한다.
+    // 따라서 오름차순으로 정렬하기 위해 greater<int>를 사용함
 	priority_queue<pair<int, int>, vector<pair<int, int>>, greater<int>> pq;
 	pq.push({ 0, start });
 
