@@ -6,57 +6,120 @@
 
 ## 구현
 
+lazy propagation을 이용해 range를 update하는 메소드 추가
+
 ```cpp
+#include <algorithm>
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
 struct SegmentTree {
   int size;
-  vector<int> arr;
-  vector<int> tree;
+  vector<long long> arr;
+  vector<long long> tree;
+  vector<long long> lazy;
 
-  SegmentTree(vector<int> array) {
+  SegmentTree(vector<long long> array) {
     size = array.size();
 
     arr = array;
     tree.resize(size * 4);
+    lazy.resize(size * 4);
 
-    init(0, size - 1, 1);
+    init(1, 0, size - 1);
   }
 
-  int compare(int x, int y) {
-    // 구현하면됨
+  long long operation(long long x, long long y) {
+    return x + y;
   }
 
-  int init(int start, int end, int node) {
-    if (start == end) return tree[node] = start; // 이부분 구현해야함
+  long long init(int node, int start, int end) {
+    if (start == end) return tree[node] = arr[start];
     int mid = (start + end) / 2;
 
-    return tree[node] = compare(init(start, mid, node * 2), init(mid + 1, end, node * 2 + 1));
+    return tree[node] = operation(init(node * 2, start, mid), init(node * 2 + 1, mid + 1, end));
   }
 
-  int update(int start, int end, int node, int index) {
-    if (index < start || index > end) return tree[node];
-    if (start == end) return tree[node] = arr[index]; // start == end 일 때 업데이트 업데이트해야함
+  void update(int node, int start, int end, int index, long long diff) {
+    if (index < start || index > end) return;
+    tree[node] = tree[node] + diff;
+
+    if (start != end) {
+      update(node * 2, start, (start + end) / 2, index, diff);
+      update(node * 2 + 1, (start + end) / 2 + 1, end, index, diff);
+    }
+  }
+
+  void update(int index, long long diff) {
+    update(1, 0, size - 1, index, diff);
+  }
+
+  void update_range(int node, int start, int end, int left, int right, long long diff) {
+    if (left > end || right < start) return;
+    if (start == end) {
+      tree[node] += diff;
+      return;
+    }
 
     int mid = (start + end) / 2;
-
-    return tree[node] = compare(update(start, mid, node * 2, index), update(mid + 1, end, node * 2 + 1, index));
+    update_range(node * 2, start, mid, left, right, diff);
+    update_range(node * 2 + 1, mid + 1, end, left, right, diff);
+    tree[node] = operation(tree[node * 2], tree[node * 2 + 1]);
   }
 
-  void update(int index, int value) {
-    arr[index] = value;
-    update(0, size - 1, 1, index);
+  void update_range(int left, int right, long long diff) {
+    update_range(1, 0, size - 1, left, right, diff);
   }
 
-  int query(int left, int right, int node, int start, int end) {
+  void update_lazy(int node, int start, int end) {
+    if (lazy[node] == 0) return;
+
+    tree[node] += (end - start + 1) * lazy[node];
+    if (start != end) {
+      lazy[node * 2] += lazy[node];
+      lazy[node * 2 + 1] += lazy[node];
+    }
+    lazy[node] = 0;
+  }
+
+  void update_range_lazy(int node, int start, int end, int left, int right, long long diff) {
+    update_lazy(node, start, end);
+
+    if (left > end || right < start) return;
+    if (left <= start && end <= right) {
+      tree[node] += (end - start + 1) * diff;
+
+      if (start != end) {
+        lazy[node * 2] += diff;
+        lazy[node * 2 + 1] += diff;
+      }
+      return;
+    }
+
+    int mid = (start + end) / 2;
+    update_range_lazy(node * 2, start, mid, left, right, diff);
+    update_range_lazy(node * 2 + 1, mid + 1, end, left, right, diff);
+
+    tree[node] = operation(tree[node * 2], tree[node * 2 + 1]);
+  }
+
+  void update_range_lazy(int left, int right, long long diff) {
+    update_range(1, 0, size - 1, left, right, diff);
+  }
+
+  long long query(int node, int start, int end, int left, int right) {
     if (right < start || end < left) return 0;
     if (left <= start && end <= right) return tree[node];
 
     int mid = (start + end) / 2;
-
-    return compare(query(left, right, node * 2, start, mid), query(left, right, node * 2 + 1, mid + 1, end));
+    return operation(query(node * 2, start, mid, left, right), query(node * 2 + 1, mid + 1, end, left, right));
   }
 
-  int query(int left, int right) {
-    return query(left, right, 1, 0, size - 1);
+  long long query(int left, int right) {
+    return query(1, 0, size - 1, left, right);
   }
 };
 ```
@@ -72,9 +135,5 @@ SegmentTree segment(array); //
 검색
 
 ```cpp
-// 모든 구간에서 검색
-segment.query(0, N - 1, 1, 0, N - 1)
-
-// 특정 구간에서 검색 (start ~ end)
-segment.query(start, end, 1, 0, N - 1)
+segment.query(left, right);
 ```
