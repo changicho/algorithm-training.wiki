@@ -8,6 +8,10 @@
 
 [lower_bound, upper_bound](https://github.com/changicho/algorithm_training/wiki/lower_bound,-upper_bound)
 
+## 문자열
+
+[kmp (pattern)](https://github.com/changicho/algorithm_training/wiki/kmp-altorithm)
+
 ## 분할정복
 
 [머지정렬](https://github.com/changicho/algorithm_training/wiki/merge-sort)
