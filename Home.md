@@ -46,6 +46,10 @@
 
 [단절점, 단절선](https://github.com/changicho/algorithm_training/wiki/cut-point,-cut-line)
 
+## 트리
+
+[최소 공통 조상](https://github.com/changicho/algorithm_training/wiki/Lowest-Common-Ancestor)
+
 ## 동적계획법
 
 [LIS](https://github.com/changicho/algorithm_training/wiki/LIS)
