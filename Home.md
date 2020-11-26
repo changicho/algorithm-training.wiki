@@ -8,6 +8,8 @@
 
 [lower_bound, upper_bound](https://github.com/changicho/algorithm_training/wiki/lower_bound,-upper_bound)
 
+[삼분탐색](https://github.com/changicho/algorithm_training/wiki/ternary-search)
+
 ## 문자열
 
 [kmp (pattern)](https://github.com/changicho/algorithm_training/wiki/kmp-altorithm)
