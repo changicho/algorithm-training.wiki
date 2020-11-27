@@ -4,11 +4,9 @@
 
 [이진트리](https://github.com/changicho/algorithm_training/wiki/binary-tree---indexed-tree)
 
+[세그먼트 트리](https://github.com/changicho/algorithm_training/wiki/segment-tree)
+
 [힙](https://github.com/changicho/algorithm_training/wiki/heap)
-
-[lower_bound, upper_bound](https://github.com/changicho/algorithm_training/wiki/lower_bound,-upper_bound)
-
-[삼분탐색](https://github.com/changicho/algorithm_training/wiki/ternary-search)
 
 ## 문자열
 
@@ -20,7 +18,9 @@
 
 [퀵정렬](https://github.com/changicho/algorithm_training/wiki/quick-sort)
 
-[세그먼트 트리](https://github.com/changicho/algorithm_training/wiki/segment-tree)
+[lower_bound, upper_bound](https://github.com/changicho/algorithm_training/wiki/lower_bound,-upper_bound)
+
+[삼분탐색](https://github.com/changicho/algorithm_training/wiki/ternary-search)
 
 ## 정수론
 
