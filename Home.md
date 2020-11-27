@@ -2,8 +2,6 @@
 
 ## 자료구조
 
-[이진트리](https://github.com/changicho/algorithm_training/wiki/binary-tree---indexed-tree)
-
 [세그먼트 트리](https://github.com/changicho/algorithm_training/wiki/segment-tree)
 
 [힙](https://github.com/changicho/algorithm_training/wiki/heap)
