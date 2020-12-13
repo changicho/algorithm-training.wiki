@@ -23,7 +23,7 @@ V가 크지 않으므로 vector가 아닌 2차원 배열로 관리함에 유의�
 // costs[from][to]
 int costs[MAX_SIZE][MAX_SIZE];
 
-// initailize
+// initialize
 for (int i = 1; i <= N; i++) {
   for (int j = 1; j <= N; j++) {
     costs[i][j] = i == j ? 0 : MAX;
