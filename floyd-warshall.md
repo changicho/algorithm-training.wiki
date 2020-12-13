@@ -11,24 +11,34 @@ V가 크면 사용하지 못함에 주의하자
 
 [참고](https://dongdd.tistory.com/107)
 
+## 자료구조
+
+연결 관계를 나타내는 그래프를 만들어야한다.
+
+V가 크지 않으므로 vector가 아닌 2차원 배열로 관리함에 유의하자.
+
+연결 관계 배열은 MAX 값으로 초기화한다.
+
 ```cpp
 // costs[from][to]
 int costs[MAX_SIZE][MAX_SIZE];
 
+// initailize
+for (int i = 1; i <= N; i++) {
+  for (int j = 1; j <= N; j++) {
+    costs[i][j] = i == j ? 0 : MAX;
+  }
+}
+```
+
+```cpp
 void floyd_warshall() {
-  for (int i = 1; i <= N; i++) {
-    for (int j = 1; j <= N; j++) {
-      for (int k = 1; k <= N; k++) {
-        if (costs[j][i] != INF && costs[i][k] != INF) {
-          costs[j][k] = min(costs[j][k], costs[j][i] + costs[i][k]);
-        }
+  for (int through = 1; through <= N; through++) {
+    for (int from = 1; from <= N; from++) {
+      for (int to = 1; to <= N; to++) {
+        costs[from][to] = min(costs[from][to], costs[from][through] + costs[through][to]);
       }
     }
-  }
-
-  // set self distance is 0;
-  for (int i = 1; i <= N; i++) {
-    costs[i][i] = 0;
   }
   return;
 }
