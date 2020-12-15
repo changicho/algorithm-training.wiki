@@ -42,13 +42,13 @@ int n = line.size(), m = pattern.size();
 patternIndexArr.resize(m, 0);
 
 // 패턴 인덱스 배열을 만듬
-for (int lineIdx = 1, patternIdx = 0; lineIdx < m; lineIdx++) {
-  while (patternIdx > 0 && pattern[lineIdx] != pattern[patternIdx]) {
+for (int curIdx = 1, patternIdx = 0; curIdx < patternLength; curIdx++) {
+  while (patternIdx > 0 && pattern[curIdx] != pattern[patternIdx]) {
     patternIdx = patternIndexArr[patternIdx - 1];
   }
-  if (pattern[lineIdx] == pattern[patternIdx]) {
+  if (pattern[curIdx] == pattern[patternIdx]) {
     patternIdx++;
-    patternIndexArr[lineIdx] = patternIdx;
+    patternIndexArr[curIdx] = patternIdx;
   }
 }
 
