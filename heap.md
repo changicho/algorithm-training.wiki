@@ -130,3 +130,56 @@ switch(input){
   }
 }
 ```
+
+### struct를 이용한 priority queue
+
+STL queue 의 priority_queue를 이용한 방법은 다음두가지가 존재한다.
+
+구조체를 구현해 사용하는 경우 operator를 직접 구현해야 한다.
+
+방법 1 : compare 구조체 사용
+
+```cpp
+struct Data {
+  int abs, value;
+};
+struct compare {
+  bool operator()(Data a, Data b) {
+    if (a.abs != b.abs) {
+      return a.abs > b.abs;
+    }
+    return a.value > b.value;
+  }
+};
+priority_queue<Data, vector<Data>, compare> pq;
+```
+
+방법 2 : operator를 오버로딩
+
+```cpp
+struct Data {
+  int abs, value;
+};
+bool operator<(Data a, Data b) {
+  if (a.abs != b.abs) {
+    return a.abs > b.abs;
+  }
+  return a.value > b.value;
+}
+priority_queue<Data> pq;
+```
+
+방법 3 : 구조체에 직접 operator 선언
+
+```cpp
+struct Data {
+  int abs, value;
+  bool operator<(const Data &b) const {
+    if (abs != b.abs) {
+      return abs > b.abs;
+    }
+    return value > b.value;
+  }
+};
+priority_queue<Data> pq;
+```
