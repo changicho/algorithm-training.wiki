@@ -6,6 +6,8 @@
 
 [힙](https://github.com/changicho/algorithm_training/wiki/heap)
 
+[큰 수 연산](https://github.com/changicho/algorithm_training/wiki/big-integer)
+
 ## 문자열
 
 [kmp (pattern)](https://github.com/changicho/algorithm_training/wiki/kmp-altorithm)
