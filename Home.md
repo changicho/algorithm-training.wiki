@@ -34,7 +34,7 @@
 
 ## 그래프
 
-[서로소 집합,union find](https://github.com/changicho/algorithm_training/wiki/union-find)
+[분리 집합, 서로소 집합, 유니온 파인드](https://github.com/changicho/algorithm_training/wiki/union-find)
 
 [최소 신장 트리](https://github.com/changicho/algorithm_training/wiki/minimum-spanning-tree)
 
