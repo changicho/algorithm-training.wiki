@@ -1,6 +1,8 @@
-# 유니온 파인드
+# 분리 집합, 서로소 집합, 유니온 파인드
 
-[참고](https://ghkvud2.tistory.com/80)
+[참고](https://velog.io/@mu1616/%EB%B6%84%EB%A6%AC%EC%A7%91%ED%95%A9Disjoint-set)
+
+Disjoint set은 서로 중복되지 않는 부분 집합들로 나누어진 원소들에 대한 정보를 저장하고 조작하는 자료구조이다.
 
 ## 시간 복잡도
 
@@ -18,51 +20,45 @@ union의 경우 O(a(N)) 이고, a는 애커만 상수이다. 따라서 거의 �
 
 ## 구현
 
+c언어에서 union을 예약어로 사용하고 있음에 주의한다.
+
 ```cpp
 struct DisjointSet {
   vector<int> parents;
-  vector<int> ranks;
+  vector<int> counts;
 
   DisjointSet(int size) {
     parents.resize(size);
-    ranks.resize(size);
+    counts.resize(size);
 
     for (int i = 0; i < size; i++) {
       parents[i] = i;
-      ranks[i] = 1;
+      counts[i] = 1;
     }
   }
 
-  int find(int index) {
-    if (parents[index] == index) return index;
+  int findNode(int node) {
+    if (parents[node] == node) return node;
 
-    return parents[index] = find(parents[index]);
+    return parents[node] = findNode(parents[node]);
   }
 
-  void union(int first, int second) {
-    if (first > second) swap(first, second);
+  bool isLinked(int nodeA, int nodeB) {
+    return findNode(nodeA) == findNode(nodeB);
+  }
 
-    first = find(first);
-    second = find(second);
+  void merge(int nodeA, int nodeB) {
+    if (nodeA > nodeB) swap(nodeA, nodeB);
 
-    if (first == second) return;
-    if (levels[first] < levels[second]) swap(first, second);
+    nodeA = findNode(nodeA);
+    nodeB = findNode(nodeB);
 
-    parents[second] = first;
-    if (levels[first] == levels[second]) levels[second]++;
+    if (nodeA == nodeB) return;
+    if (counts[nodeA] < counts[nodeB]) swap(nodeA, nodeB);
+
+    parents[nodeB] = nodeA;
+    if (counts[nodeA] == counts[nodeB]) counts[nodeB]++;
   }
 };
-```
 
-c에서 union을 예약어로 사용하고 있음에 주의한다.
-
-## a와 b가 연결되었는지 검사
-
-```cpp
-if (find(a) == find(b)) {
-	cout << "YES\n";
-}
-else {
-	cout << "NO\n";
-}
 ```
