@@ -7,6 +7,7 @@ Disjoint set은 서로 중복되지 않는 부분 집합들로 나누어진 원�
 ## 연관 문제
 
 [백준.1043.거짓말](https://www.acmicpc.net/problem/1043)
+
 [백준.1717.집합의 표현](https://www.acmicpc.net/problem/1717)
 
 ## 시간 복잡도
