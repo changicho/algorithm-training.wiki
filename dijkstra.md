@@ -18,29 +18,27 @@ while문 (pq가 빌 때까지)
 
 ```cpp
 struct Edge {
-  int to;
-  int cost;
+  int to, cost;
+
+  bool operator<(const Edge &b) const {
+    return cost > b.cost; // 우선순위 큐의 top이 최소값이 되도록
+  }
 };
 
-struct compare {
-  bool operator()(Edge a, Edge b) { return a.cost > b.cost; } // 우선순위 큐 최상단이 최소값이 되도록
-};
-
-vector<vector<Edge>> lines;
+vector<vector<Edge>> graph;
 vector<int> costs;
 
-void dijkstra(int start){
-  costs.resize(n + 1, INF);
-  priority_queue<Edge, vector<Edge>, compare> pq;
+void dijkstra(int from) {
+  priority_queue<Edge> pq;
 
-  costs[start] = 0;
-  pq.push({start, 0});
+  costs[from] = 0;
+  pq.push({from, 0});
 
   while (!pq.empty()) {
     Edge cur = pq.top();
     pq.pop();
 
-    for (Edge current : lines[cur.to]) {
+    for (Edge current : graph[cur.to]) {
       int new_val = costs[cur.to] + current.cost;
       int before_val = costs[current.to];
 
