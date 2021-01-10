@@ -37,6 +37,7 @@ void dijkstra(int from) {
   while (!pq.empty()) {
     Edge cur = pq.top();
     pq.pop();
+
     for (Edge next : graph[cur.to]) {
       int new_val = costs[cur.to] + next.cost;
       int before_val = costs[next.to];
