@@ -26,7 +26,7 @@ struct Edge {
 };
 
 vector<vector<Edge>> graph;
-vector<int> costs;
+vector<int> costs; // 처음에 INFINITY로 초기화해야함
 
 void dijkstra(int from) {
   priority_queue<Edge> pq;
