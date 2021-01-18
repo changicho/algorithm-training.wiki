@@ -28,11 +28,11 @@ struct Edge {
 vector<vector<Edge>> graph;
 vector<int> costs; // 처음에 INFINITY로 초기화해야함
 
-void dijkstra(int from) {
+void dijkstra(int start, vector<vector<Edge>> &graph, vector<int> &costs) {
   priority_queue<Edge> pq;
 
-  costs[from] = 0;
-  pq.push({from, 0});
+  fill(costs.begin(), costs.end(), INFINITY);
+  costs[start] = 0;
 
   while (!pq.empty()) {
     Edge cur = pq.top();
