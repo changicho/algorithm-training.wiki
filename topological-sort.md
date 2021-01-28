@@ -39,3 +39,41 @@ for(int node = 1; node <= N; node++) {
   }
 }
 ```
+
+## 위상 정렬을 이용한 특정 정점까지 도달하는 최소 비용
+
+위상 정렬을 수행하는 동안 각 index 까지 도달하는데 들어가는 cost를 갱신한다.
+
+여기서 현재 작업과 연결되어 수행될 작업을 끝내기 위해 소요되는 시간은 최대 값이 되도록 해야한다.
+
+'처음부터 현재 작업까지를 소요되는 시간 + 다음 작업 하나를 끝내는 데 필요한 시간' 값이 최대가 되어야 한다.
+
+예시로 작업 A를 수행하기 위해 B와 C를 선행해야 하는 경우, B와 C중에 더 오래걸리는 작업을 수행해야 한다.
+
+```cpp
+// costs : 해당 index까지 방문하는데 들어가는 최소 비용
+// times 각 정점의 비용 (이전 정점에서 현재 정점까지 도달하는 데 비용)
+vector<int> costs, times;
+for (int node = 1; node <= N; node++) {
+  costs[node] = times[node] = cost;
+}
+
+// 모든 노드를 방문하지 않아도 됨
+while (!q.empty()) {
+  int cur = q.front();
+  q.pop();
+
+  for (int next : graph[cur]) {
+    times[next] = max(times[next], costs[next] + times[cur]);
+
+    inDegree[next] -= 1;
+    if (inDegree[next] == 0) {
+      q.push(next);
+    }
+  }
+}
+
+for (int node = 1; node <= N; node++) {
+  answer = max(answer, times[node]);
+}
+```
