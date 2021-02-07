@@ -12,11 +12,6 @@
 struct Node {
   int to, weight;
 };
-
-bool visited[MAX + 1];  // 노드 방문 여부
-int depths[MAX + 1];    // 각 노드들의 단계 (루트로부터 깊이)
-int distArr[MAX + 1];   // 루트부터 각 노드들 까지의 거리
-int parents[MAX + 1][log_2(MAX + 1)];  // 각 단계별 부모의 index
 ```
 
 ## 원리
@@ -27,19 +22,40 @@ LCA를 이용하면 각 트리들의 최소 공통 조상을 구할 수 있다.
 
 이전에 재귀함수를 이용해 각 노드들의 부모를 갱신해야 하는데, 이를 위해서 다음과 같은 배열들이 필요하다.
 
-처음에 재귀 함수를 이용해 각 배열의 값들을 갱신한다.
+```cpp
+// node : 노드의 최대 개수 (MAX)
+// level : log_w(MAX) + 1 (MAX_LEVEL)
+
+bool visited[node];  // 노드 방문 여부
+int parents[node][level]; // 배열(node: 정점번호 level: 2^level번째 조상을 의미)
+int depths[node]; // node의 높이가 몇인지
+int distArray[node];   // 루트부터 각 노드들 까지의 거리
+```
+
+재귀함수와 반복문을 이용해 초기값을 설정한다.
 
 ```cpp
-void recursive(Node node, int dist) {
-  visited[node.to] = true;
-  depths[node.to] = node.weight;
-  distArr[node.to] = dist;
+// distance 부분은 상황에 따라서 고려
+void recursive(int current, int depth, int distance) {
+  visited[current] = true;
+  depths[current] = depth;
+  distArray[current] = distance;
 
-  for (Node u : graph[node.to]) {
-    if (visited[u.to]) continue;
+  for (int next : graph[current]) {
+    if (visited[next]) continue;
 
-    recursive({u.to, node.weight + 1}, dist + u.weight);
-    parents[u.to][0] = node.to;
+    parents[next][0] = current;
+    recursive(next, depth + 1, distance + weights[current]);
+  }
+}
+```
+
+```cpp
+recursive(rootNode, 0); // 루트노드, 0
+for (int level = 1; level <= MAX_LEVEL; level++) {
+  for (int node = 1; node <= N; node++) {
+    int parent = parents[node][level - 1];
+    parents[node][level] = parents[parent][level - 1];
   }
 }
 ```
@@ -47,24 +63,29 @@ void recursive(Node node, int dist) {
 최소 공통 조상을 찾는 법은 다음과 같다.
 
 ```cpp
-int lowestCommonAncestor(int x, int y) {
-  if (depths[x] > depths[y]) swap(x, y);
+int lowestCommonAncestor(int first, int second) {
+  // 첫번째가 자식 노드 높이를 더 낮도록 설정
+  if (depths[first] > depths[second]) {
+    swap(first, second);
+  }
 
   // 높이를 맞춰줌
-  for (int i = 19; i >= 0; i--) {
-    if (depths[y] - depths[x] >= (1 << i)) {
-      y = parents[y][i];
+  for (int level = MAX_LEVEL; level >= 0; level--) {
+    if (depths[second] - depths[first] >= (1 << level)) {
+      second = parents[second][level];
     }
   }
 
-  if (x == y) return x;
-  for (int i = 19; i >= 0; i--) {
-    if (parents[x][i] != parents[y][i]) {
-      x = parents[x][i];
-      y = parents[y][i];
+  if (first == second) {
+    return first;
+  }
+  for (int level = MAX_LEVEL; level >= 0; level--) {
+    if (parents[first][level] != parents[second][level]) {
+      first = parents[first][level];
+      second = parents[second][level];
     }
   }
 
-  return parents[x][0];
+  return parents[first][0];
 }
 ```
