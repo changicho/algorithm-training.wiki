@@ -26,7 +26,7 @@ for (int node = 1; node <= N; node++) {
 }
 
 // 정렬이 완전히 수행되려면 N개의 노드를 전부 방문합니다
-for(int node = 1; node <= N; node++) {
+for(int index = 0; index < N; index++) {
   if(q.empty()) {
     // n개를 방문하기 전에 큐가 비어버리면 사이클이 발생한 것
     // (이전에 진입차수가 0인 정점이 없었다는 의미이므로)
@@ -35,7 +35,7 @@ for(int node = 1; node <= N; node++) {
 
   int cur = q.front();
   q.pop();
-  result[node] = cur;
+  result[index] = cur;
 
   for(int next : graph[cur]) {
     inDegree[next]--;
