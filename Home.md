@@ -8,6 +8,8 @@
 
 [큰 수 연산](https://github.com/changicho/algorithm_training/wiki/big-integer)
 
+[트라이](https://github.com/changicho/algorithm-training/wiki/trie)
+
 ## 문자열
 
 [kmp (pattern)](https://github.com/changicho/algorithm_training/wiki/kmp-altorithm)
