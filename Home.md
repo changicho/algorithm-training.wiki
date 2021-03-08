@@ -38,7 +38,7 @@
 
 [분리 집합, 서로소 집합, 유니온 파인드](https://github.com/changicho/algorithm_training/wiki/union-find)
 
-[최소 신장 트리(KMP)](https://github.com/changicho/algorithm_training/wiki/minimum-spanning-tree)
+[최소 신장 트리(Minimum Spanning Tree)](https://github.com/changicho/algorithm_training/wiki/minimum-spanning-tree)
 
 [위상 정렬](https://github.com/changicho/algorithm_training/wiki/topological-sort)
 
