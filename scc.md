@@ -117,13 +117,12 @@ memset(groupTable, -1, sizeof(groupTable));
 
 ```cpp
 int dfs(int here) {
-  parents[here] = callCount++;
+  parents[here] = st.size();
   int ret = parents[here];
 
   st.push(here);
 
   for (int there : graph[here]) {
-    // 다음 정점이 방문하지 않았거나, SCC로 분류되지 않은 경우
     if (parents[there] == -1) {
       int parent = dfs(there);
       ret = min(ret, parent);
@@ -132,7 +131,6 @@ int dfs(int here) {
     }
   }
 
-  // 현재 정점이 SCC의 시작 정점인 경우
   if (ret == parents[here]) {
     vector<int> connected;
 
