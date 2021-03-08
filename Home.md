@@ -52,6 +52,8 @@
 
 [이분 매칭](https://github.com/changicho/algorithm_training/wiki/bipartite-graph)
 
+[강한 연결 요소(Strongly Connected Component)](https://github.com/changicho/algorithm-training/wiki/scc)
+
 ## 트리
 
 [최소 공통 조상](https://github.com/changicho/algorithm_training/wiki/Lowest-Common-Ancestor)
