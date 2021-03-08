@@ -109,6 +109,8 @@ ALL DFS로 탐색하며 Spanning Tree를 만드며, DFS의 호출 순서에 따�
 DFS가 끝나기전에 ret과 parents(here)가 같다면 stack에서 pop하면서 here (현재 정점)가 나올 때까지 같은 SCC로 분류한다.
 
 ```cpp
+// 정점 방문 순서 기록을 위한 증가하는 변수
+int callCount;
 // 초기화
 int parents[10000 + 1], groupTable[10000 + 1];
 memset(discover, -1, sizeof(parents));
@@ -117,9 +119,9 @@ memset(groupTable, -1, sizeof(groupTable));
 
 ```cpp
 int dfs(int here) {
-  parents[here] = st.size();
+  parents[here] = callCount;
   int ret = parents[here];
-
+  callCount++;
   st.push(here);
 
   for (int there : graph[here]) {
