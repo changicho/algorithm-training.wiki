@@ -41,6 +41,8 @@ struct SegmentTree {
     if (start != end) {
       update(node * 2, start, (start + end) / 2, index, diff);
       update(node * 2 + 1, (start + end) / 2 + 1, end, index, diff);
+
+      tree[node] = operation(tree[node * 2], tree[node * 2 + 1]);
     }
   }
 
@@ -58,6 +60,7 @@ struct SegmentTree {
     int mid = (start + end) / 2;
     update_range(node * 2, start, mid, left, right, diff);
     update_range(node * 2 + 1, mid + 1, end, left, right, diff);
+
     tree[node] = operation(tree[node * 2], tree[node * 2 + 1]);
   }
 
