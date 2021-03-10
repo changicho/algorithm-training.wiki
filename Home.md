@@ -61,3 +61,7 @@
 ## 동적계획법
 
 [LIS](https://github.com/changicho/algorithm_training/wiki/LIS)
+
+## 기하학
+
+[볼록 껍질(Convex Hull)](https://github.com/changicho/algorithm-training/wiki/convex-hull)
