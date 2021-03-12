@@ -30,6 +30,8 @@
 
 [확장유클리드](https://github.com/changicho/algorithm_training/wiki/extended-euclidean)
 
+[포함 배제의 원리](https://github.com/changicho/algorithm-training/wiki/inclusion%E2%80%93exclusion-principle)
+
 ## 조합론
 
 [이항계수](https://github.com/changicho/algorithm_training/wiki/combination)
