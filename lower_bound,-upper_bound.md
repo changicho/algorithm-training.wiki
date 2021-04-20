@@ -5,23 +5,20 @@
 찾는 숫자 이상이 처음나오는 index
 
 ```cpp
-int mylower_bound(int* arr, int size, int key) {
-  int start = 0;
-  int end = size;
+int lower_bound(vector<int>& nums, int target) {
+  int left = 0;
+  int right = nums.size();
 
-  int mid = size;
-
-  while (end - start > 0) {
-    mid = (start + end) / 2;
-
-    if (arr[mid] < key) {  // key 값이 중앙 값보다 크면
-      start = mid + 1;     // mid 보다 오른쪽으로
-    } else {               // key 값이 중앙값보다 작거나 같으면
-      end = mid;  // mid 포함 왼쪽 (포함하는 이유는 key값과 같은게 없을 때
-                  // 큰수중 가장 작은값을 위해)
+  while (left < right) {
+    int mid = (left + right) / 2;
+    if (nums[mid] < target) {
+      left = mid + 1;
+    } else {
+      right = mid;
     }
   }
-  return end + 1;
+
+  return right;
 }
 ```
 
@@ -30,21 +27,19 @@ int mylower_bound(int* arr, int size, int key) {
 찾는 숫자 초과가 처음 나오는 index
 
 ```cpp
-int myupper_bound(int* arr, int size, int key) {
-  int start = 0;
-  int end = size;
-  int mid;
+int upper_bound(vector<int>& nums, int target) {
+  int left = 0;
+  int right = nums.size();
 
-  while (end - start > 0) {
-    mid = (start + end) / 2;
-
-    if (arr[mid] <= key) {  // lower_bound와 다른 점은 여기 '=' 하나
-      start = mid + 1;
+  while (left < right) {
+    int mid = (left + right) / 2;
+    if (nums[mid] <= target) {
+      left = mid + 1;
     } else {
-      end = mid;
+      right = mid;
     }
   }
 
-  return end + 1;
+  return right;
 }
 ```
