@@ -31,7 +31,7 @@ struct Edge {
   int cost; // 목적지 까지의 비용
 };
 
-vector<Edge> graph;
+vector<vector<Edge>> graph;
 vector<int> costs;
 
 bool bellman_ford(int start_index) {
