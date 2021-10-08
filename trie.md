@@ -17,46 +17,85 @@
 
 루트 노드의 경우 key값이 없음에 유의한다.
 
+## 구현
+
+TrieNode의 구현은 다음과 같다.
+
 ```cpp
-struct Node {
-  map<string, Node*> child;
-  string key = "";
+// use array
+struct TrieNode {
+  // 모든 char에 대해 선언했으므로 문제에 주어진 26자에 대해서만 최적화도 가능하다
+  struct TrieNode *children[256] = {
+      NULL,
+  };
+
   bool isEnd = false;
+};
 
-  void insert(vector<string> words, int depth) {
-    if (isEnd) {
-      return;
+// use hashmap
+struct TrieNode {
+  unordered_map<char, TrieNode *> children;
+  bool isEnd;
+
+  TrieNode() { isEnd = false; }
+};
+```
+
+이를 이용해 트라이를 다음과 같이 구현할 수 있다.
+
+```cpp
+class Trie {
+ private:
+  struct TrieNode {
+    unordered_map<char, TrieNode *> children;
+    bool isEnd;
+
+    TrieNode() { isEnd = false; }
+  };
+
+  TrieNode *root = new TrieNode;
+
+ public:
+  void insert(string word) {
+    TrieNode *node = root;
+
+    for (char c : word) {
+      if (!node->children[c]) {
+        node->children[c] = new TrieNode;
+      }
+
+      node = node->children[c];
     }
-    string target = words[depth];
 
-    if (child.find(target) != child.end()) {
-      child.find(target)->second->insert(words, depth + 1);
-    } else {
-      Node* next = new Node;
-
-      next->key = target;
-      next->isEnd = depth + 1 == words.size();
-      next->insert(words, depth + 1);
-
-      child[target] = next;
-    }
+    node->isEnd = true;
   }
 
-  void print(int depth) {
-    if (depth != 0) {
-      for (int i = 0; i < depth - 1; i++) {
-        cout << "--";
+  bool search(string word) {
+    TrieNode *node = root;
+
+    for (char c : word) {
+      if (!node->children[c]) {
+        return false;
       }
-      cout << key << '\n';
+
+      node = node->children[c];
     }
 
-    if (isEnd) {
-      return;
+    return node && node->isEnd;
+  }
+
+  bool startsWith(string prefix) {
+    TrieNode *node = root;
+
+    for (char c : prefix) {
+      if (!node->children[c]) {
+        return false;
+      }
+
+      node = node->children[c];
     }
 
-    for (auto it : child) {
-      it.second->print(depth + 1);
-    }
+    return node;
   }
 };
 ```
