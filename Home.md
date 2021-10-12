@@ -64,6 +64,8 @@
 
 [LIS](https://github.com/changicho/algorithm_training/wiki/LIS)
 
+[LCS](https://github.com/changicho/algorithm-training/wiki/Longest-Common-Subsequence)
+
 ## 기하학
 
 [볼록 껍질(Convex Hull)](https://github.com/changicho/algorithm-training/wiki/convex-hull)
