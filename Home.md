@@ -4,6 +4,10 @@
 
 [반복문, 순회](https://github.com/changicho/algorithm-training/wiki/iteration)
 
+[lower_bound, upper_bound](https://github.com/changicho/algorithm_training/wiki/lower_bound,-upper_bound)
+
+[삼분탐색](https://github.com/changicho/algorithm_training/wiki/ternary-search)
+
 ## 자료구조
 
 [세그먼트 트리](https://github.com/changicho/algorithm_training/wiki/segment-tree)
@@ -18,15 +22,11 @@
 
 [kmp (pattern)](https://github.com/changicho/algorithm_training/wiki/kmp-altorithm)
 
-## 분할정복
+## 정렬
 
 [머지정렬](https://github.com/changicho/algorithm_training/wiki/merge-sort)
 
 [퀵정렬](https://github.com/changicho/algorithm_training/wiki/quick-sort)
-
-[lower_bound, upper_bound](https://github.com/changicho/algorithm_training/wiki/lower_bound,-upper_bound)
-
-[삼분탐색](https://github.com/changicho/algorithm_training/wiki/ternary-search)
 
 ## 정수론
 
