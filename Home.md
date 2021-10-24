@@ -1,5 +1,9 @@
 알고리즘 정리 링크 모음집
 
+## 탐색
+
+[반복문, 순회](https://github.com/changicho/algorithm-training/wiki/iteration)
+
 ## 자료구조
 
 [세그먼트 트리](https://github.com/changicho/algorithm_training/wiki/segment-tree)
