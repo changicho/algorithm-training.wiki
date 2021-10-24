@@ -14,3 +14,6 @@ int getNextIdx(int index, int size) {
 ```
 
 홀수 index부터 순회 후 짝수 index를 순회하는 방법이다.
+
+연관 문제
+- [Leetcode. 324. Wiggle Sort II](https://leetcode.com/problems/wiggle-sort-ii/)
