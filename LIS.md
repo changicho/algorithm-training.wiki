@@ -13,11 +13,10 @@ index를 순차적으로 증가시켜가며, 이전에 방문했던 0 ~ (index-1
 ```cpp
 int lis(vector<int> array) {
   int size = array.size();
+  // initialize
   vector<int> dp(size, 1);
 
   for (int target = 0; target < size; target++) {
-    dp[target] = 1;
-
     for (int before = 0; before < target; before++) {
       if (array[before] < array[target]) {
         dp[target] = max(dp[target], dp[before] + 1);
