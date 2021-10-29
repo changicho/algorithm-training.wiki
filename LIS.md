@@ -6,10 +6,35 @@
 
 보통 LIS를 구하는 문제의 답은 한 수열에서 주어지는 LIS의 길이가 답이 된다.
 
-시간 복잡도 : O(N \* log(N))
+## O(N^2) 방법
+
+index를 순차적으로 증가시켜가며, 이전에 방문했던 0 ~ (index-1)까지의 값을 다시 순회하며 계산했던 값을 이용해 현재 index의 값을 갱신한다.
+
+```cpp
+int lis(vector<int> array) {
+  int size = array.size();
+  vector<int> dp(size, 1);
+
+  for (int target = 0; target < size; target++) {
+    dp[target] = 1;
+
+    for (int before = 0; before < target; before++) {
+      if (array[before] < array[target]) {
+        dp[target] = max(dp[target], dp[before] + 1);
+      }
+    }
+  }
+
+  return dp.back();
+}
+```
+
+## O(N \* log_2(N)) 방법
+
+시간 복잡도 : O(N \* log_2(N))
 
 - N : O(N)으로 배열을 탐색함
-- logN : lower_bound로 최적의 자리를 찾음
+- log_2(N) : lower_bound로 최적의 자리를 찾음
 
 배열을 순회하면서 벡터의 맨 뒤 원소와 현재 보고있는 수열의 원소를 비교한다.
 
