@@ -68,9 +68,9 @@
 
 ## 동적계획법
 
-[LIS](https://github.com/changicho/algorithm_training/wiki/LIS)
+[Longest Increasing Subsequence(LIS)](https://github.com/changicho/algorithm_training/wiki/LIS)
 
-[LCS](https://github.com/changicho/algorithm-training/wiki/Longest-Common-Subsequence)
+[Longest Common Subsequence(LCS)](https://github.com/changicho/algorithm-training/wiki/Longest-Common-Subsequence)
 
 ## 기하학
 
