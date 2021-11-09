@@ -44,7 +44,9 @@
 
 [분리 집합, 서로소 집합, 유니온 파인드](https://github.com/changicho/algorithm_training/wiki/union-find)
 
-[최소 신장 트리(Minimum Spanning Tree)](https://github.com/changicho/algorithm_training/wiki/minimum-spanning-tree)
+[최소 신장 트리(Minimum Spanning Tree, MST)](https://github.com/changicho/algorithm_training/wiki/minimum-spanning-tree)
+
+[유향 비순환 그래프(Directed Acyclic Graph, DAG)](https://github.com/changicho/algorithm-training/wiki/directed-acyclic-graph)
 
 [위상 정렬](https://github.com/changicho/algorithm_training/wiki/topological-sort)
 
