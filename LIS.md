@@ -6,7 +6,7 @@
 
 보통 LIS를 구하는 문제의 답은 한 수열에서 주어지는 LIS의 길이가 답이 된다.
 
-## O(N^2) 방법
+## O(N^2)
 
 index를 순차적으로 증가시켜가며, 이전에 방문했던 0 ~ (index-1)까지의 값을 다시 순회하며 계산했던 값을 이용해 현재 index의 값을 갱신한다.
 
@@ -28,7 +28,7 @@ int lis(vector<int> array) {
 }
 ```
 
-## O(N \* log_2(N)) 방법
+## O(N \* log_2(N))
 
 시간 복잡도 : O(N \* log_2(N))
 
@@ -43,51 +43,47 @@ int lis(vector<int> array) {
 LIS 배열을 구하기 위해선 각 index별로 어떤 값이 있는지 같이 저장해야한다.
 
 ```cpp
-struct LIS {
-  int index, from;
-};
+int lisLength(vector<int>& nums) {
+  int size = nums.size();
+  vector<int> lis;
+
+  for (int i = 0; i < size; i++) {
+    int target = lower_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();
+
+    if (target == lis.size()) {
+      lis.push_back(nums[i]);
+    } else {
+      lis[target] = nums[i];
+    }
+  }
+
+  // lis 배열에 LIS를 구성하는 원소가 들어있음
+  return lis.size();
+}
 ```
 
+## Longest Non-decreasing Subsequence
+
+LIS 알고리즘에서 lower_bound를 이용해 이전에 나온 값중에서 현재값 이상인 부분을 교채한다.
+
+이를 upper_bound를 이용할 경우 이전에 나온 값중 현재값을 초과하는 부분을 교채하며, 이 과정에서 중복해서 원소가 들어갈 수 있다.
+
 ```cpp
-vector<int> longestIncreasingSubsequence(int N, vector<int> array) {
-  vector<LIS> lis;
-  int lis_cache[MAX] = {
-      0,
-  };
-  int index = 0;
+int longestNonDecreasingSubsequence(vector<int> &nums){
+  int size = nums.size();
+  vector<int> lis;
 
-  lis_cache[index] = array[0];
-  lis.push_back({0, array[0]});
-  for (int i = 1; i < N; i++) {
-    if (lis_cache[index] < array[i]) {
-      index++;
-      lis_cache[index] = array[i];
-      lis.push_back({index, array[i]});
+  for (int i = 0; i < size; i++) {
+    int target = upper_bound(lis.begin(), lis.end(), nums[i]) - lis.begin();
+
+    if (target == lis.size()) {
+      lis.push_back(nums[i]);
     } else {
-      int new_index = lower_bound(lis_cache, lis_cache + index, array[i]) - lis_cache;
-
-      lis_cache[new_index] = array[i];
-      lis.push_back({new_index, array[i]});
+      lis[target] = nums[i];
     }
   }
 
-  // index + 1은 LIS 배열의 크기를 의미한다.
-  // 역순으로 LIS 배열을 구한다. (index를 이용해 역순으로 구함)
-  stack<int> s;
-  for (int i = N - 1; i >= 0; i--) {
-    if (lis[i].index == index) {
-      s.push(lis[i].from);
-      index--;
-    }
-  }
-
-  // stack에 역순으로 저장되어있으므로 뒤집어 LIS 배열을 구함
-  vector<int> ret;
-  while (!s.empty()) {
-    ret.push_back(s.top());
-    s.pop();
-  }
-
-  return ret;
+  // lis 배열에 LIS를 구성하는 원소가 들어있음
+  return lis.size();
 }
 ```
