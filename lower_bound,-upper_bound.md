@@ -43,7 +43,6 @@ int upperBound(vector<int> &nums, int target){
         }else if (nums[mid] <= target){
             // pick right
             left = mid + 1;
-
         }
     }
 
