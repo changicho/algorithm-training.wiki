@@ -5,20 +5,23 @@
 찾는 숫자 이상이 처음나오는 index
 
 ```cpp
-int lower_bound(vector<int>& nums, int target) {
-  int left = 0;
-  int right = nums.size();
+int lowerBound(vector<int> &nums, int target){
+    int size = nums.size();
+    int left = 0, right = size;
 
-  while (left < right) {
-    int mid = (left + right) / 2;
-    if (nums[mid] < target) {
-      left = mid + 1;
-    } else {
-      right = mid;
+    while(left < right){
+        int mid = left + (right - left) / 2;
+
+        if(target <= nums[mid]){
+            // pick left
+            right = mid;
+        }else if(nums[mid] < target){
+            // pick right
+            left = mid+1;
+        }
     }
-  }
 
-  return right;
+    return right;
 }
 ```
 
@@ -27,19 +30,23 @@ int lower_bound(vector<int>& nums, int target) {
 찾는 숫자 초과가 처음 나오는 index
 
 ```cpp
-int upper_bound(vector<int>& nums, int target) {
-  int left = 0;
-  int right = nums.size();
+int upperBound(vector<int> &nums, int target){
+    int size = nums.size();
+    int left = 0, right = size;
 
-  while (left < right) {
-    int mid = (left + right) / 2;
-    if (nums[mid] <= target) {
-      left = mid + 1;
-    } else {
-      right = mid;
+    while(left < right){
+        int mid = left + (right - left) / 2;
+
+        if(target < nums[mid]){
+            // pick left
+            right = mid;
+        }else if (nums[mid] <= target){
+            // pick right
+            left = mid + 1;
+
+        }
     }
-  }
 
-  return right;
+    return right;
 }
 ```
