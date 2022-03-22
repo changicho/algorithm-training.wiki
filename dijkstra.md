@@ -34,8 +34,8 @@ void dijkstra(int start, vector<vector<Edge>> &graph, vector<int> &costs) {
   priority_queue<Edge> pq;
 
   fill(costs.begin(), costs.end(), INFINITY);
-  costs[start] = 0;
 
+  pq.push({0, start, 0});
   while (!pq.empty()) {
     Edge cur = pq.top();
     pq.pop();
