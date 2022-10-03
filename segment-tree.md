@@ -11,15 +11,15 @@
 ```cpp
 template <class T, class O>
 struct SegmentTree {
-  const int NULL_VALUE = 0;
+  const T NULL_VALUE = 0;
   int size;
-  vector<O> arr;
+  vector<O> array;
   vector<T> tree;
 
   SegmentTree(vector<O> &array) {
     size = array.size();
 
-    arr = array;
+    this->array = array;
     tree.resize(size * 4);
 
     init(1, 0, size - 1);
@@ -27,40 +27,29 @@ struct SegmentTree {
 
   T operation(T x, T y) { return x + y; }
 
-  T init(int node, int start, int end) {
+  void init(int node, int start, int end) {
     if (start == end) {
-      return tree[node] = arr[start];
-    }
-    int mid = (start + end) / 2;
-
-    return tree[node] = operation(init(node * 2, start, mid),
-                                  init(node * 2 + 1, mid + 1, end));
-  }
-
-  void update(int node, int start, int end, int index, T diff) {
-    if (index < start || end < index) return;
-    if (start == end) {
-      tree[node] += diff;
+      tree[node] = array[start];
       return;
     }
-
     int mid = (start + end) / 2;
-    update(node * 2, start, mid, index, diff);
-    update(node * 2 + 1, mid + 1, end, index, diff);
+
+    init(node * 2, start, mid);
+    init(node * 2 + 1, mid + 1, end);
 
     tree[node] = operation(tree[node * 2], tree[node * 2 + 1]);
   }
 
-  void update(int index, T diff) { update(1, 0, size - 1, index, diff); }
+  void update(int index, T diff) {
+    update_range(1, 0, size - 1, index, index, diff);
+  }
 
-  void updateValue(int index, T newVal) {
-    int diff = newVal - arr[index];
-    arr[index] = newVal;
-    update(1, 0, size - 1, index, diff);
+  void update_range(int left, int right, T diff) {
+    update_range(1, 0, size - 1, left, right, diff);
   }
 
   void update_range(int node, int start, int end, int left, int right, T diff) {
-    if (end < left || right < start) return;
+    if (right < start || end < left) return;
     if (start == end) {
       tree[node] += diff;
       return;
@@ -73,17 +62,15 @@ struct SegmentTree {
     tree[node] = operation(tree[node * 2], tree[node * 2 + 1]);
   }
 
-  void update_range(int left, int right, T diff) {
-    update_range(1, 0, size - 1, left, right, diff);
-  }
-
   T query(int node, int start, int end, int left, int right) {
     if (right < start || end < left) return NULL_VALUE;
     if (left <= start && end <= right) return tree[node];
 
     int mid = (start + end) / 2;
-    return operation(query(node * 2, start, mid, left, right),
-                     query(node * 2 + 1, mid + 1, end, left, right));
+
+    T leftPart = query(node * 2, start, mid, left, right);
+    T rightPart = query(node * 2 + 1, mid + 1, end, left, right);
+    return operation(leftPart, rightPart);
   }
 
   T query(int left, int right) { return query(1, 0, size - 1, left, right); }
