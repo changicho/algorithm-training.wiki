@@ -22,6 +22,8 @@
 
 [kmp (pattern)](https://github.com/changicho/algorithm_training/wiki/kmp-altorithm)
 
+[suffix array](https://github.com/changicho/algorithm-training/wiki/suffix-array)
+
 ## 정렬
 
 [머지정렬](https://github.com/changicho/algorithm_training/wiki/merge-sort)
