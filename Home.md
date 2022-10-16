@@ -30,7 +30,7 @@
 
 ## 조합론
 
-- [이항계수](https://github.com/changicho/algorithm_training/wiki/combination)
+- [이항계수 (combination)](https://github.com/changicho/algorithm_training/wiki/combination)
 - [포함 배제의 원리](https://github.com/changicho/algorithm-training/wiki/inclusion%E2%80%93exclusion-principle)
 
 ## 그래프
