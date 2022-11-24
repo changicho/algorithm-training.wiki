@@ -4,6 +4,8 @@
 
 컨벡스 헐은 좌표에서 점들이 주어져 있을때 모든 점을 포함하는 볼록한 다각형을 의미한다.
 
+## Graham Scan 알고리즘
+
 컨벡스 헐에서 연속한 세 점을 한 쪽 방향으로 잡고 CCW 방향으로 탐색하면 동일한 컨벡스 헐을 생성할 수 있다.
 
 1. 컨벡스 헐에 무조건 들어가는 점 하나를 잡는다. (보통 가장 x좌표가, y좌표가 작은 점)
@@ -75,5 +77,84 @@ while (next < N) {
 
   s.push(next);
   next += 1;
+}
+```
+
+## Monotone Chain 알고리즘
+
+위 그라함 스캔 알고리즘에서 모든 점에 대해 기준점과의 기울기를 구하지 않고 컨벡스 헐을 구할 수 있다.
+
+각 좌표를 정렬 후 (y, x가 작은순으로) 시작점을 잡는다.
+
+이후 스택을 이용해 연속된 3개의 점을 스택에 넣으면서 스택의 제일 최근 3점의 ccw방향이 아니면 그 세 점중 중간 점을 뺀다.
+
+이를 한번 반복 후, 끝점부터 역방향으로 같은 방법으로 수행한다.
+
+두 과정중에서 생긴 컨벡스 헐의 합집합이 현재 좌표들의 최종 컨벡스 헐이 된다.
+
+```cpp
+struct Point {
+  int x, y;
+
+  bool operator<(const Point &B) const {
+    if (y != B.y) return y < B.y;
+    return x < B.x;
+  }
+};
+
+// 벡터의 내적을 이용해 사이각을 구함
+// 벡터의 내적을 구할 때 범위 초과가 일어날 수 있으므로 타입에 주의
+long long getInnerProduct(Point &a, Point &b, Point &c) {
+  return (1LL * a.x * b.y + 1LL * b.x * c.y + 1LL * c.x * a.y) -
+         (1LL * b.x * a.y + 1LL * c.x * b.y + 1LL * a.x * c.y);
+}
+
+bool isCCW(Point &a, Point &b, Point &c) {
+  return getInnerProduct(a, b, c) > 0;
+}
+
+vector<Point> getConvexHull(vector<Point> &points) {
+  int size = points.size();
+
+  vector<Point> stk;
+
+  for (int next = 0; next < size; next++) {
+    while (stk.size() >= 2) {
+      Point second = stk.back();
+      stk.pop_back();
+      Point first = stk.back();
+
+      if (isCCW(first, second, points[next])) {
+        stk.push_back(second);
+        break;
+      }
+    }
+
+    stk.push_back(points[next]);
+  }
+
+  return stk;
+}
+
+int solution(vector<Point> &points) {
+  int size = points.size();
+
+  sort(points.begin(), points.end());
+
+  vector<Point> ccwPoints = getConvexHull(points);
+  reverse(points.begin(), points.end());
+  vector<Point> cwPoints = getConvexHull(points);
+
+  vector<vector<int>> answer;
+  for (Point &point : cwPoints) {
+    answer.push_back({point.x, point.y});
+  }
+  for (Point &point : ccwPoints) {
+    answer.push_back({point.x, point.y});
+  }
+  sort(answer.begin(), answer.end());
+  answer.erase(unique(answer.begin(), answer.end()), answer.end());
+
+  return answer.size();
 }
 ```
