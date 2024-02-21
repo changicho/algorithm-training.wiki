@@ -38,34 +38,40 @@ N : 원본문자열 길이, M : 패턴문자열 길이
 만약 패턴이 완료된 경우 정답으로 추가하고, 패턴 index는 접두사가 같은 패턴의 시작점까지 이동한다.
 
 ```cpp
-int n = line.size(), m = pattern.size();
-patternIndexArr.resize(m, 0);
+vector<int> kmp(string& line, string& pattern) {
+  int size = line.size(), pSize = pattern.size();
+  vector<int> pIndexes(pSize, 0);
 
-// 패턴 인덱스 배열을 만듬
-for (int curIdx = 1, patternIdx = 0; curIdx < patternLength; curIdx++) {
-  while (patternIdx > 0 && pattern[curIdx] != pattern[patternIdx]) {
-    patternIdx = patternIndexArr[patternIdx - 1];
-  }
-  if (pattern[curIdx] == pattern[patternIdx]) {
-    patternIdx++;
-    patternIndexArr[curIdx] = patternIdx;
-  }
-}
+  vector<int> ret;
 
-// 문자열을 순회하며 찾는 문자열들을 검색함
-for (int lineIdx = 0, patternIdx = 0; lineIdx < n; lineIdx++) {
-  while (patternIdx > 0 && line[lineIdx] != pattern[patternIdx]) {
-    patternIdx = patternIndexArr[patternIdx - 1];
-  }
-
-  if (line[lineIdx] == pattern[patternIdx]) {
-    if (patternIdx == m - 1) {
-      answers.push_back(lineIdx - m + 1);
-
-      patternIdx = patternIndexArr[patternIdx];
-    } else {
-      patternIdx++;
+  // 패턴 인덱스 배열을 만듬
+  for (int i = 1, pI = 0; i < pSize; i++) {
+    while (pI > 0 && pattern[i] != pattern[pI]) {
+      pI = pIndexes[pI - 1];
+    }
+    if (pattern[i] == pattern[pI]) {
+      pI++;
+      pIndexes[i] = pI;
     }
   }
+
+  // 문자열을 순회하며 찾는 문자열들을 검색함
+  for (int i = 0, pI = 0; i < size; i++) {
+    while (pI > 0 && line[i] != pattern[pI]) {
+      pI = pIndexes[pI - 1];
+    }
+
+    if (line[i] == pattern[pI]) {
+      if (pI == pSize - 1) {
+        ret.push_back(i - pSize + 1);
+
+        pI = pIndexes[pI];
+      } else {
+        pI++;
+      }
+    }
+  }
+
+  return ret;
 }
 ```
