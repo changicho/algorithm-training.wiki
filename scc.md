@@ -18,76 +18,44 @@
 
 스택에서 pop하는 순서대로 역방향 그래프로 DFS를 수행하여 한 정점에서 탐색되는 모든 다른 정점들을 같은 SCC로 분류한다.
 
-이후 SCC를 문제 양식에 맞게 정렬한다.
-
 ```cpp
-// 정방향 탐색
-void dfs(int vertex) {
-  visited[vertex] = true;
+vector<vector<int>> findSCC(int n, vector<vector<int>> &graph, vector<vector<int>> &rGraph) {
+  vector<bool> visited(n, false);
+  stack<int> stk;
+  vector<vector<int>> scc;
 
-  for (int next : graph[vertex]) {
-    if (visited[next]) {
-      continue;
+  function<void(int)> dfs = [&](int node) {
+    visited[node] = true;
+    for (int &next : graph[node]) {
+      if (!visited[next]) dfs(next);
     }
-    dfs(next);
-  }
-  st.push(vertex);
-}
-```
+    stk.push(node);
+  };
 
-```cpp
-// 역방향 탐색
-void dfs_reverse(int vertex, vector<int> *connected) {
-  visited[vertex] = true;
-
-  connected->push_back(vertex);
-
-  for (int next : graph_reverse[vertex]) {
-    if (visited[next]) {
-      continue;
+  function<void(int, vector<int> &)> dfsR = [&](int node, vector<int> &cycle) {
+    visited[node] = true;
+    cycle.push_back(node);
+    for (int &next : rGraph[node]) {
+      if (!visited[next]) dfsR(next, cycle);
     }
+  };
 
-    dfs_reverse(next, connected);
+  for (int node = 0; node < n; node++) {
+    if (!visited[node]) dfs(node);
   }
-}
-```
+  visited.assign(n, false);
+  while (!stk.empty()) {
+    int now = stk.top();
+    stk.pop();
+    if (visited[now]) continue;
 
-```cpp
-// 모든 정점에 대해 정방향 탐색
-for (int vertex = 1; vertex <= V; vertex++) {
-  if (visited[vertex]) {
-    continue;
-  }
-  dfs(vertex);
-}
-
-memset(visited, 0, sizeof(visited));
-
-// 스택에 쌓인 순서대로 모든 정점에 대해서 역방향 탐색
-while (!st.empty()) {
-  int cur = st.top();
-  st.pop();
-
-  if (visited[cur]) {
-    continue;
+    vector<int> cycle;
+    dfsR(now, cycle);
+    scc.push_back(cycle);
   }
 
-  vector<int> connected;
-  dfs_reverse(cur, &connected);
-  scc.push_back(connected);
+  return scc;
 }
-```
-
-```cpp
-// 정렬을 이용해 정점 순서대로 정렬한다.
-inline bool compare(vector<int> a, vector<int> b) {
-  return a.front() < b.front();
-}
-
-for (vector<int> &cur : scc) {
-  sort(cur.begin(), cur.end());
-}
-sort(scc.begin(), scc.end(), compare);
 ```
 
 ## 타잔 알고리즘
