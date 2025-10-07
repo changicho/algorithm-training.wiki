@@ -6,6 +6,163 @@
 
 [참고자료](https://medium.com/nybles/understanding-range-queries-and-updates-segment-tree-lazy-propagation-and-mos-algorithm-d2cd2f6586d8)
 
+## 새로운 구현
+
+### 일반 세그먼트 트리
+
+특정 index 값을 업데이트
+
+```cpp
+struct SegTree {
+  const int NULL_VALUE = 0;
+  int size;
+  vector<int> tree;
+
+  SegTree(vector<int> arr) {
+    size = arr.size();
+    tree.resize(size * 4);
+    build(1, 0, size - 1, arr);
+  }
+
+  // initialize part
+  void build(int node, int start, int end, vector<int>& arr) {
+    if (start == end) {
+      tree[node] = arr[start];
+      return;
+    }
+
+    int mid = (start + end) / 2;
+    build(node * 2, start, mid, arr);
+    build(node * 2 + 1, mid + 1, end, arr);
+
+    tree[node] = tree[node * 2] + tree[node * 2 + 1];
+  }
+
+  // query part
+  int query(int left, int right) { return _query(1, 0, size - 1, left, right); }
+
+  int _query(int node, int l, int r, int ql, int qr) {
+    if (qr < l || r < ql) {
+      return NULL_VALUE;
+    }
+    if (ql <= l && r <= qr) {
+      return tree[node];
+    }
+
+    int mid = (l + r) / 2;
+    int leftPart = _query(node * 2, l, mid, ql, qr);
+    int rightPart = _query(node * 2 + 1, mid + 1, r, ql, qr);
+    return leftPart + rightPart;
+  }
+
+  // update part
+  void update(int i, int diff) { _update(1, 0, size - 1, i, i, diff); }
+
+  void _update(int node, int l, int r, int ql, int qr, int diff) {
+    if (l > r || qr < l || r < ql) {
+      return;
+    }
+    if (l == r) {
+      tree[node] += diff;
+      return;
+    }
+
+    int mid = (l + r) / 2;
+    _update(node * 2, l, mid, ql, qr, diff);
+    _update(node * 2 + 1, mid + 1, r, ql, qr, diff);
+
+    tree[node] = tree[node * 2] + tree[node * 2 + 1];
+  }
+};
+```
+
+### Lazy Propagation
+
+늦은 전파를 사용해 구간 변화 업데이트
+
+```cpp
+struct LazySegTree {
+  const int NULL_VALUE = 0;
+  int size;
+  vector<int> tree;
+  vector<int> lazy;
+
+  LazySegTree(vector<int> arr) {
+    size = arr.size();
+    tree.resize(4 * size);
+    lazy.resize(4 * size);
+
+    build(arr, 1, 0, size - 1);
+  }
+
+  // initialize part
+  void build(vector<int>& arr, int node, int l, int r) {
+    if (l == r) {
+      tree[node] = arr[l];
+      return;
+    }
+
+    int mid = (l + r) / 2;
+    build(arr, node * 2, l, mid);
+    build(arr, node * 2 + 1, mid + 1, r);
+
+    tree[node] = tree[node * 2] + tree[node * 2 + 1];
+  }
+
+  void propagate(int node, int l, int r) {
+    if (lazy[node] == 0) return;
+
+    tree[node] += lazy[node];
+    if (l != r) {
+      lazy[2 * node] += lazy[node];
+      lazy[2 * node + 1] += lazy[node];
+    }
+    lazy[node] = 0;
+  }
+
+  // update part
+  void update(int left, int right, int val) {
+    _update(1, 0, size - 1, left, right, val);
+  }
+
+  void _update(int node, int l, int r, int ql, int qr, int val) {
+    propagate(node, l, r);
+
+    if (l > r || l > qr || r < ql) return;
+    if (ql <= l && r <= qr) {
+      lazy[node] += val;
+      propagate(node, l, r);
+      return;
+    }
+
+    int mid = (l + r) / 2;
+    _update(node * 2, l, mid, ql, qr, val);
+    _update(node * 2 + 1, mid + 1, r, ql, qr, val);
+
+    tree[node] = tree[node * 2] + tree[node * 2 + 1];
+  }
+
+  // query part
+  int query(int left, int right) { return _query(1, 0, size - 1, left, right); }
+
+  int _query(int node, int l, int r, int ql, int qr) {
+    propagate(node, l, r);
+    if (l > r || qr < l || ql > r) return NULL_VALUE;
+    if (ql <= l && r <= qr) return tree[node];
+
+    int mid = (l + r) / 2;
+    return _query(node * 2, l, mid, ql, qr) +
+           _query(node * 2 + 1, mid + 1, r, ql, qr);
+  }
+};
+```
+
+
+***
+
+<details>
+<summary>이전 구현 방법 (lazy propagation 부분 오류)</summary>
+
 ## 구현
 
 ### 일반 세그먼트 트리 (index update, range update)
@@ -218,3 +375,5 @@ struct SegmentTree {
   }
 };
 ```
+
+</details>
