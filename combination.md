@@ -45,7 +45,7 @@ int combi(int n, int k) {
 }
 ```
 
-## 정답에 나머지 연산이 들어가야 하는 경우
+### 정답에 나머지 연산이 들어가야 하는 경우
 
 ```cpp
 int combi(int n, int k) {
@@ -78,3 +78,32 @@ sumr = (a+b)%c 라고 하자
 (a+b)%c = sumr = (ar + br)%c 이다
 
 여기서 ar+br이 c를 초과할 수 있다.
+
+## 페르마의 소정리를 사용한 방법
+
+```cpp
+long long myPow(long long base, long long expo) {
+  long long result = 1;
+
+  while (expo > 0) {
+    if (expo % 2 == 1) {
+      result *= base;
+      result %= MOD;
+    }
+    base = (base * base) % MOD;
+    expo /= 2;
+  }
+  return result;
+}
+
+// 페르마의 소정리를 이용한 nCk 를 구하는 함수
+long long combi(int n, int k) {
+  if (k > n || k < 0) return 0;
+  if (k == 0 || k == n) return 1;
+
+  long long numer = factorial[n] % MOD;
+  long long denom = (factorial[k] * factorial[n - k]) % MOD;
+
+  return numer * myPow(denom, MOD - 2) % MOD;
+};
+```
