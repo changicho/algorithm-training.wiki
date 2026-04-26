@@ -112,7 +112,7 @@ struct LazySegTree {
   void propagate(int node, int l, int r) {
     if (lazy[node] == 0) return;
 
-    tree[node] += lazy[node];
+    tree[node] += (r - l + 1) * lazy[node];
     if (l != r) {
       lazy[2 * node] += lazy[node];
       lazy[2 * node + 1] += lazy[node];
